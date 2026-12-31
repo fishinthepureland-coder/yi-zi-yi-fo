@@ -217,15 +217,6 @@
   .state-line{margin:12px 0 0;padding:10px 14px;border-radius:12px;font-size:14.5px;font-weight:700;line-height:1.65;
     background:color-mix(in srgb,var(--blue) 14%,var(--card2));border:1px solid var(--line);color:var(--ink);word-break:break-all}
   .err-code{display:block;margin-top:6px;font-size:12.5px;font-weight:400;color:var(--ink-soft);word-break:break-all}
-  .selfcheck{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-  .selfcheck h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:17px}
-  .selfcheck .sub2{margin:0 0 12px;color:var(--ink-soft);font-size:14px;line-height:1.65}
-  .check-results{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--card2);
-    border:1px solid var(--line);font-size:14px;line-height:1.85;word-break:break-all;white-space:pre-wrap}
-  .check-results.show{display:block}
-  .check-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media (max-width:520px){.check-btns{grid-template-columns:1fr}}
-  .check-btns .big-btn,.check-btns .ghost-btn{margin-top:0}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (prefers-reduced-motion:reduce){
     .progress>i,.seq span{transition:none}
@@ -237,11 +228,11 @@
   <header>
     <h1>一字一佛</h1>
     <p>南無阿彌陀佛 · 一字一字自由落體，跌落佛像身上自然堆成一尊阿彌陀佛</p>
-    <span class="version-label">版本：自然堆疊版 · 瀏覽器加強版</span>
+    <span class="version-label">版本：自然堆疊版</span>
   </header>
   <div class="inapp-notice" id="inappNotice" role="alert"></div>
   <div class="inapp-notice" id="embedNotice" role="alert">
-    <span id="embedNoticeText"><b>呢一頁而家畀外層頁面嵌入住，咪高峰可能畀外層頁面擋住咗。</b>如果係咁，就算喺瀏覽器開咗咪高峰權限都用唔到。請複製呢一頁嘅連結，貼去 Chrome 直接開啟（唔好喺其他 App 入面開），跳出嵌入再玩；如果都唔得，請撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇。</span>
+    <span id="embedNoticeText"><b>呢一頁而家畀外層頁面嵌入住，咪高峰可能畀外層頁面擋住咗。</b>如果係咁，就算喺瀏覽器開咗咪高峰權限都用唔到。請複製呢一頁嘅連結，貼去 Chrome 直接開啟（唔好喺其他 App 入面開），跳出嵌入再玩。</span>
   </div>
 
   <div class="layout">
@@ -377,22 +368,6 @@
           <div class="slider-ends"><span>低（要大聲啲先計）</span><span>高（細聲都計）</span></div>
           <p class="status" style="margin-top:6px">如果漏計字，調高靈敏度；如果雜音都計埋，調低靈敏度。只適用於聲量練習同上載錄音兩個聲量模式。</p>
         </div>
-
-        <div class="selfcheck">
-          <h3>自我檢查（喺瀏覽器玩唔到時用）</h3>
-          <p class="sub2">撳「開始自我檢查」，睇下呢個瀏覽器支唔支援咪高峰同語音辨識；再撳「咪高峰聲量測試」對住咪講嘢，睇聲量條有冇郁——咁可以分得出係咪高峰問題定語音辨識服務問題。檢查結果可以複製畀 San 睇。</p>
-          <div class="check-btns">
-            <button class="big-btn gold" id="selfCheckBtn" type="button">開始自我檢查</button>
-            <button class="ghost-btn" id="copyCheckBtn" type="button">複製檢查結果</button>
-          </div>
-          <div class="check-results" id="checkResults" aria-live="polite"></div>
-          <button class="big-btn blue" id="micTestBtn" type="button" style="margin-top:12px">咪高峰聲量測試（唔認字）</button>
-          <div class="meter-wrap" id="micTestWrap" hidden>
-            <div class="meter-label"><span>測試聲量（講嘢時應該郁）</span><span id="micTestState">聆聽中</span></div>
-            <div class="meter"><i id="micTestMeter"></i></div>
-          </div>
-          <p class="status" id="micTestStatus">聲量測試只喺呢部裝置睇聲量，唔錄音、唔上傳、唔認字。</p>
-        </div>
       </div>
 
       <div class="card how">
@@ -418,7 +393,7 @@
     </section>
   </div>
 
-  <footer>一字一佛 · 試玩版 · 版本：自然堆疊版 · 瀏覽器加強版<br />南無阿彌陀佛</footer>
+  <footer>一字一佛 · 試玩版 · 版本：自然堆疊版<br />南無阿彌陀佛</footer>
 </div>
 
 <script>
@@ -975,7 +950,6 @@
       (langIndex<langChain.length-1 ? "，唔支援時會自動試 "+langChain.slice(langIndex+1).join("，再試 ")+"。" : "。");
   }
   function setStrictState(text){ var el=$("strictState"); if (el) el.textContent="嚴格認字狀態："+text; }
-  var lastMicError="未試", lastRecogError="未試";
   function isEmbedded(){
     try{ return window.self!==window.top; }catch(e){ return true; }
   }
@@ -990,7 +964,7 @@
   function showEmbedNotice(){
     var n=$("embedNotice"); if (!n) return;
     if (embeddingBlocksMic()){
-      $("embedNoticeText").innerHTML="<b>呢一頁而家畀外層頁面嵌入住，而且外層頁面冇放行咪高峰（Permissions-Policy 擋住咗）。</b>呢個唔係你嘅瀏覽器權限問題——就算喺瀏覽器開咗咪高峰權限，外層頁面唔放行都用唔到。請複製呢一頁嘅連結，貼去 Chrome 直接開啟，跳出嵌入再玩；如果都唔得，請撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇。";
+      $("embedNoticeText").innerHTML="<b>呢一頁而家畀外層頁面嵌入住，而且外層頁面冇放行咪高峰（Permissions-Policy 擋住咗）。</b>呢個唔係你嘅瀏覽器權限問題——就算喺瀏覽器開咗咪高峰權限，外層頁面唔放行都用唔到。請複製呢一頁嘅連結，貼去 Chrome 直接開啟，跳出嵌入再玩。";
     }
     n.className="inapp-notice show";
   }
@@ -999,13 +973,13 @@
   function deniedGuidance(kind){
     if (embeddingBlocksMic()){
       showEmbedNotice();
-      return "<b>咪高峰畀外層嵌入頁面擋住咗，唔係你嘅瀏覽器權限問題。</b>就算喺瀏覽器開咗權限都冇用，要跳出嵌入先用得"+kind+"。請複製連結，貼去 Chrome 直接開啟再試；如果都唔得，撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇。手動、上載錄音同示範照玩到。";
+      return "<b>咪高峰畀外層嵌入頁面擋住咗，唔係你嘅瀏覽器權限問題。</b>就算喺瀏覽器開咗權限都冇用，要跳出嵌入先用得"+kind+"。請複製連結，貼去 Chrome 直接開啟再試。手動、上載錄音同示範照玩到。";
     }
     if (isEmbedded()){
       showEmbedNotice();
-      return "<b>未獲准使用咪高峰。</b>你已經喺瀏覽器開咗權限都唔得，其中一個可能係外層嵌入頁面擋住咗，單靠瀏覽器權限解決唔到。請複製連結，貼去 Chrome 直接開啟，跳出嵌入再試；同時亦可以檢查瀏覽器網址列旁邊嘅網站權限係咪容許咪高峰。如果都唔得，撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇。";
+      return "<b>未獲准使用咪高峰。</b>你已經喺瀏覽器開咗權限都唔得，其中一個可能係外層嵌入頁面擋住咗，單靠瀏覽器權限解決唔到。請複製連結，貼去 Chrome 直接開啟，跳出嵌入再試；同時亦可以檢查瀏覽器網址列旁邊嘅網站權限係咪容許咪高峰。";
     }
-    return "<b>未獲准使用咪高峰。</b>請喺瀏覽器網址列旁邊嘅權限設定、或者手機設定入面，容許呢個網站使用咪高峰，然後再撳一次。如果已經開咗權限都唔得，請撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇。";
+    return "<b>未獲准使用咪高峰。</b>請喺瀏覽器網址列旁邊嘅權限設定、或者手機設定入面，容許呢個網站使用咪高峰，然後再撳一次。如果已經開咗權限都唔得，請確認係用 Chrome 直接開啟呢一頁，唔好喺其他 App 入面開。";
   }
   function errCodeHtml(code){ return '<span class="err-code">錯誤代碼：'+code+'</span>'; }
   function strictError(code, guidance){
@@ -1019,7 +993,7 @@
   }
   function strictUnavailable(){
     strictError("SpeechRecognition not supported",
-      "<b>呢個瀏覽器／App 唔支援嚴格認字（冇 SpeechRecognition）。</b>請複製連結，用 Chrome 開啟呢一頁再用嚴格認字；或者而家用「聲量練習」、「上載錄音」或者「手動 · 示範」，一樣可以完整堆好成尊佛像。亦可以撳下面「開始自我檢查」，複製結果畀 San 睇。");
+      "<b>呢個瀏覽器／App 唔支援嚴格認字（冇 SpeechRecognition）。</b>請複製連結，用 Chrome 開啟呢一頁再用嚴格認字；或者而家用「聲量練習」、「上載錄音」或者「手動 · 示範」，一樣可以完整堆好成尊佛像。");
     $("strictHint").textContent="嚴格認字暫時用唔到，請揀其他玩法，或者用 Chrome 再試。";
   }
   function stopStrict(note){
@@ -1039,7 +1013,7 @@
     if (restartTimes.length>=6){
       strictOn=false; strictUserStopped=true; setStrictUI(false);
       strictError("restart-limit",
-        "<b>語音辨識多次中斷，已經自動停止。</b>請檢查網絡同咪高峰權限，再撳「開啟嚴格認字」重試；或者用其他玩法繼續。亦可以撳下面「開始自我檢查」，複製結果畀 San 睇。");
+        "<b>語音辨識多次中斷，已經自動停止。</b>請檢查網絡同咪高峰權限，再撳「開啟嚴格認字」重試；或者用其他玩法繼續。");
       return;
     }
     restartTimes.push(now);
@@ -1061,7 +1035,6 @@
     updateLangInUse();
     recog.onstart=function(){
       if (session!==recogSession) return;
-      lastRecogError="冇（成功啟動）";
       setStrictState("正在聆聽（"+langName(recogLang())+" "+recogLang()+"）");
     };
     recog.onresult=function(event){
@@ -1101,7 +1074,6 @@
     recog.onerror=function(event){
       if (session!==recogSession) return;
       var err=(event && event.error)||"unknown";
-      lastRecogError=err;
       if (err==="not-allowed"||err==="service-not-allowed"){
         strictOn=false; strictUserStopped=true; setStrictUI(false);
         strictError(err,deniedGuidance("嚴格認字")+"其他玩法（聲量練習、上載錄音、手動 · 示範）仍然可以用。");
@@ -1122,7 +1094,7 @@
         strictOn=false; strictUserStopped=true; setStrictUI(false);
         strictError(err,"<b>搵唔到咪高峰裝置，或者咪高峰畀其他程式用緊。</b>請關閉其他用緊咪高峰嘅程式再試；你亦可以用「上載錄音」或者「手動 · 示範」繼續堆佛像。");
       }else if (err==="network"){
-        strictError(err,"<b>語音辨識服務暫時連唔到。</b>請檢查網絡，系統會自動再試；如果一直唔得，可以轉用其他玩法，或者撳下面「開始自我檢查」複製結果畀 San 睇。");
+        strictError(err,"<b>語音辨識服務暫時連唔到。</b>請檢查網絡，系統會自動再試；如果一直唔得，可以轉用其他玩法。");
         /* onend restarts, guarded against loops */
       }else if (err==="no-speech"){
         setStrictState("未聽到聲音，重新聆聽中…");
@@ -1138,7 +1110,7 @@
           $("strictStatus").innerHTML="語音辨識中斷咗，系統會自動重新啟動，請稍等再念。"+errCodeHtml(err);
         }
       }else{
-        strictError(err,"<b>語音辨識出錯。</b>請再撳一次「開啟嚴格認字」重試；如果一直唔得，撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇，或者用其他玩法繼續。");
+        strictError(err,"<b>語音辨識出錯。</b>請再撳一次「開啟嚴格認字」重試；如果一直唔得，可以用其他玩法繼續。");
       }
     };
     recog.onend=function(){
@@ -1161,7 +1133,6 @@
     }
     if (!SpeechRecog){ strictUnavailable(); return; }
     if (micOn) stopMic();
-    stopMicTest();
     var audioEl0=$("audioEl"); if (!audioEl0.paused) audioEl0.pause();
     strictOn=true; strictUserStopped=false; restartTimes=[];
     resetLangChain();
@@ -1286,7 +1257,6 @@
       return;
     }
     if (strictOn) stopStrict();
-    stopMicTest();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !ensureCtx()){
       $("micStatus").className="status err";
       $("micStatus").innerHTML="<b>呢部裝置／瀏覽器暫時用唔到咪高峰。</b>請用 Chrome 開啟呢一頁再試；唔緊要，你仍然可以用「上載錄音」或者「手動 · 示範」完整堆好成尊佛像。"+errCodeHtml(!window.isSecureContext?"not-secure-context":"getUserMedia not supported");
@@ -1297,7 +1267,7 @@
     navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
     .then(function(stream){
       var audioEl=$("audioEl"); if (!audioEl.paused) audioEl.pause();
-      micStream=stream; lastMicError="冇（成功開啟）";
+      micStream=stream;
       micSource=audioCtx.createMediaStreamSource(stream);
       micSource.connect(analyser);
       setMicUI(true);
@@ -1308,7 +1278,6 @@
       setMicUI(false);
       $("micStatus").className="status err";
       var code=(err&&err.name)||"unknown";
-      lastMicError=code;
       if (err && (err.name==="NotAllowedError"||err.name==="SecurityError")){
         $("micStatus").innerHTML=deniedGuidance("聲量練習")+"就算唔開咪，你都可以用「上載錄音」或者「手動 · 示範」完整堆好成尊佛像。"+errCodeHtml(code);
       }else if (err && err.name==="NotFoundError"){
@@ -1316,7 +1285,7 @@
       }else if (err && err.name==="NotReadableError"){
         $("micStatus").innerHTML="<b>咪高峰畀其他程式用緊。</b>請關閉其他用緊咪高峰嘅程式，再撳一次上面個掣。"+errCodeHtml(code);
       }else{
-        $("micStatus").innerHTML="<b>咪高峰暫時開唔到。</b>請稍後再試，或者撳下面「開始自我檢查」複製結果畀 San 睇，或者用「上載錄音」／「手動 · 示範」繼續，一樣可以完成成尊佛像。"+errCodeHtml(code);
+        $("micStatus").innerHTML="<b>咪高峰暫時開唔到。</b>請稍後再試，或者用「上載錄音」／「手動 · 示範」繼續，一樣可以完成成尊佛像。"+errCodeHtml(code);
       }
     });
   });
@@ -1492,129 +1461,6 @@
       n.innerHTML="<b>你而家喺"+app+"入面開啟呢一頁。</b>"+app+"內置瀏覽器好多時唔畀用咪高峰同語音辨識，就算開咗權限都可能玩唔到。請複製連結，改用 <b>Chrome</b> 開啟，咪高峰同嚴格認字先至最穩定。手動、上載錄音同示範喺呢度照玩到。";
     }
   })();
-
-  /* ---------- self-check + mic volume test ---------- */
-  var lastCheckText="";
-  function uaSummary(){
-    var ua=navigator.userAgent||"";
-    var browser=/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":
-      /MicroMessenger/i.test(ua)?"微信內置瀏覽器":
-      /FBAN|FBAV/i.test(ua)?"Facebook 內置瀏覽器":
-      /Instagram/i.test(ua)?"Instagram 內置瀏覽器":
-      /\bLine\//i.test(ua)?"LINE 內置瀏覽器":
-      /CriOS/i.test(ua)?"Chrome（iOS）":/Chrome\//.test(ua)?"Chrome":
-      /Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"其他瀏覽器";
-    var os=/Android/i.test(ua)?"Android":/iPhone|iPad|iPod/i.test(ua)?"iOS":
-      /Windows/i.test(ua)?"Windows":/Mac OS/i.test(ua)?"macOS":"其他系統";
-    return browser+" / "+os;
-  }
-  function runSelfCheck(cb){
-    var lines=[];
-    lines.push("一字一佛自我檢查（版本：自然堆疊版 · 瀏覽器加強版）");
-    lines.push("瀏覽器："+uaSummary());
-    lines.push("是否安全連線（isSecureContext）："+(window.isSecureContext?"是":"否 — 咪高峰同語音辨識通常要用 https 安全連線"));
-    lines.push("是否支援語音辨識（SpeechRecognition）："+(SpeechRecog?"是":"否 — 請用 Chrome 開啟呢一頁"));
-    lines.push("是否支援咪高峰（getUserMedia）："+((navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?"是":"否"));
-    lines.push("係咪畀其他頁面嵌入（iframe）："+(isEmbedded()?"是（window.self !== window.top）":"否"));
-    var pol=micPolicyAllowed();
-    lines.push("外層頁面有冇放行咪高峰（Permissions-Policy microphone）："+
-      (pol===true?"有放行":pol===false?"冇放行 — 外層嵌入頁面擋住咗咪高峰，瀏覽器權限解決唔到":"呢個瀏覽器查唔到（unknown）"));
-    lines.push("咪高峰（getUserMedia）最近錯誤："+lastMicError);
-    lines.push("語音辨識（SpeechRecognition）最近錯誤："+lastRecogError);
-    lines.push("目前認字語言："+langName(recogLang())+"（"+recogLang()+"）");
-    lines.push("嚴格認字狀態："+($("strictState")?$("strictState").textContent.replace("嚴格認字狀態：",""):"未開始"));
-    lines.push("最後聽到："+($("heardText").textContent||"（未有）"));
-    function show(perm){
-      lines.push("咪高峰權限狀態："+perm);
-      lines.push("User-Agent："+(navigator.userAgent||""));
-      lastCheckText=lines.join("\n");
-      var box=$("checkResults");
-      box.textContent=lastCheckText;
-      box.className="check-results show";
-      if (cb) cb(lastCheckText);
-    }
-    if (navigator.permissions && navigator.permissions.query){
-      navigator.permissions.query({name:"microphone"}).then(function(st){
-        var map={granted:"已容許（granted）",denied:"已拒絕（denied）— 請喺瀏覽器權限設定改返容許",prompt:"未決定（prompt）— 撳開啟掣時會問"};
-        show(map[st.state]||st.state);
-      }).catch(function(e){ show("查唔到（"+((e&&e.name)||"unknown")+"）"); });
-    }else{
-      show("呢個瀏覽器查唔到（unknown）");
-    }
-  }
-  $("selfCheckBtn").addEventListener("click",runSelfCheck);
-  $("copyCheckBtn").addEventListener("click",function(){
-    var btn=this;
-    if (!lastCheckText){ runSelfCheck(function(){ copyCheck(btn); }); return; }
-    copyCheck(btn);
-  });
-  function copyCheck(btn){
-    function done(ok){
-      btn.textContent=ok?"已複製，貼畀 San 就得":"複製唔到，請長按上面結果手動複製";
-      setTimeout(function(){ btn.textContent="複製檢查結果"; },3500);
-    }
-    function fallback(){
-      try{
-        var ta=document.createElement("textarea");
-        ta.value=lastCheckText; ta.style.position="fixed"; ta.style.opacity="0";
-        document.body.appendChild(ta); ta.select();
-        var ok=document.execCommand("copy"); ta.remove(); done(ok);
-      }catch(e){ done(false); }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(lastCheckText).then(function(){done(true);}).catch(fallback);
-    }else fallback();
-  }
-
-  var micTestStream=null, micTestTimer=null, micTestAnalyser=null, micTestSource=null;
-  function stopMicTest(){
-    if (micTestTimer){ clearInterval(micTestTimer); micTestTimer=null; }
-    if (micTestStream){ micTestStream.getTracks().forEach(function(t){t.stop();}); micTestStream=null; }
-    if (micTestSource){ try{micTestSource.disconnect();}catch(e){} micTestSource=null; }
-    var b=$("micTestBtn"); if (b) b.textContent="咪高峰聲量測試（唔認字）";
-    var w=$("micTestWrap"); if (w) w.hidden=true;
-  }
-  $("micTestBtn").addEventListener("click",function(){
-    if (micTestStream){
-      stopMicTest();
-      $("micTestStatus").textContent="聲量測試已經停止。";
-      return;
-    }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !ensureCtx()){
-      $("micTestStatus").className="status err";
-      $("micTestStatus").innerHTML="<b>呢個瀏覽器用唔到咪高峰。</b>請用 Chrome 開啟呢一頁再試。"+errCodeHtml(!window.isSecureContext?"not-secure-context":"getUserMedia not supported");
-      return;
-    }
-    if (micOn) stopMic();
-    if (strictOn) stopStrict();
-    $("micTestStatus").className="status";
-    $("micTestStatus").textContent="正在開啟咪高峰做聲量測試，請容許使用…";
-    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-      micTestStream=stream; lastMicError="冇（成功開啟）";
-      micTestAnalyser=audioCtx.createAnalyser();
-      micTestAnalyser.fftSize=2048;
-      micTestSource=audioCtx.createMediaStreamSource(stream);
-      micTestSource.connect(micTestAnalyser);
-      $("micTestWrap").hidden=false;
-      $("micTestBtn").textContent="停止聲量測試";
-      $("micTestStatus").innerHTML="<b>對住咪講嘢，睇下上面條聲量有冇郁。</b>有郁即係咪高峰冇問題，問題可能喺語音辨識服務；完全唔郁就係咪高峰／權限問題。";
-      var buf=new Float32Array(micTestAnalyser.fftSize), env=0;
-      micTestTimer=setInterval(function(){
-        micTestAnalyser.getFloatTimeDomainData(buf);
-        var sum=0,i;
-        for (i=0;i<buf.length;i+=2) sum+=buf[i]*buf[i];
-        var rms=Math.sqrt(sum/(buf.length/2));
-        env=rms>env?rms:env*0.7+rms*0.3;
-        $("micTestMeter").style.width=Math.min(100,env*420)+"%";
-        $("micTestState").textContent=env>0.02?"聽到聲音 ✓":"聆聽中（未聽到聲音）";
-      },40);
-    }).catch(function(err){
-      var code=(err&&err.name)||"unknown";
-      lastMicError=code;
-      $("micTestStatus").className="status err";
-      $("micTestStatus").innerHTML="<b>咪高峰開唔到，聲量測試做唔到。</b>"+deniedGuidance("咪高峰")+errCodeHtml(code);
-    });
-  });
 
   if (embeddingBlocksMic()) showEmbedNotice();
 
