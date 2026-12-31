@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>一字一佛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4eee3; --bg2:#ece3d2; --card:#fffaf0; --card2:#f8f1e2;
+    --ink:#4a4238; --ink-soft:#7d7263; --line:#ddd0ba;
+    --pink:#c58b84; --pink-deep:#a96f68; --blue:#7fa3b5; --blue-deep:#5d8499;
+    --sage:#8fae8b; --sage-deep:#6f8f6c; --gold:#c9a24b; --gold-soft:#e6cf9a;
+    --cream:#fffaf0; --shadow:0 10px 30px rgba(122,102,72,.16);
+    --stage-bg1:#fdf8ec; --stage-bg2:#f1e7d2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#211e28; --bg2:#1a1821; --card:#2c2836; --card2:#332e40;
+      --ink:#efe7d8; --ink-soft:#bdb2a0; --line:#4a4358;
+      --pink:#d3a29b; --pink-deep:#c58b84; --blue:#9db8c4; --blue-deep:#a9c6d4;
+      --sage:#a8bfa5; --sage-deep:#b5cdb1; --gold:#ddba72; --gold-soft:#8a7440;
+      --cream:#2c2836; --shadow:0 10px 30px rgba(0,0,0,.4);
+      --stage-bg1:#322d40; --stage-bg2:#26222f;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -5%, color-mix(in srgb, var(--pink) 22%, transparent), transparent 60%),
+      radial-gradient(900px 560px at 90% 0%, color-mix(in srgb, var(--blue) 24%, transparent), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:18px 16px 40px}
+  header{text-align:center;padding:6px 0 14px}
+  header h1{
+    margin:0;font-family:"Noto Serif TC",serif;font-weight:900;
+    font-size:clamp(30px,6vw,44px);letter-spacing:.14em;color:var(--ink);
+  }
+  header h1 .dot{color:var(--gold)}
+  header p{margin:6px 0 0;color:var(--ink-soft);font-size:15px;letter-spacing:.06em}
+  .layout{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px;align-items:start}
+  @media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+  /* ---------- stage ---------- */
+  .stage-card{padding:14px 14px 10px;position:relative;overflow:hidden}
+  .stage{position:relative;border-radius:16px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 18%,var(--stage-bg1),var(--stage-bg2));
+    border:1px solid var(--line)}
+  .stage canvas{display:block;width:100%;height:auto}
+  .fall-char{
+    position:absolute;left:0;top:0;z-index:5;pointer-events:none;
+    font-family:"Noto Serif TC",serif;font-weight:900;line-height:1;
+    text-shadow:0 2px 10px rgba(201,162,75,.55);
+    will-change:transform,opacity;
+  }
+  .spark{
+    position:absolute;left:0;top:0;z-index:6;pointer-events:none;
+    width:7px;height:7px;border-radius:80% 4px 80% 4px;
+    background:var(--gold-soft);opacity:0;will-change:transform,opacity;
+  }
+  .fall-toggle{
+    border:1px solid var(--line);background:var(--card2);color:var(--ink-soft);
+    border-radius:99px;padding:7px 14px;font-weight:700;font-size:13.5px;min-height:38px;
+  }
+  .fall-toggle[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff8e8}
+  .heard-box{
+    margin:14px 0 0;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.7;
+    background:var(--card2);border:1px solid var(--line);color:var(--ink);word-break:break-all;
+  }
+  .heard-box .heard-lbl{color:var(--ink-soft);font-size:13.5px}
+  .heard-box .hint{display:block;margin-top:4px;color:var(--pink-deep);font-weight:700}
+  .lang-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .lang-row label{font-weight:700;font-size:15px}
+  .lang-row select{
+    flex:1;min-width:170px;min-height:46px;border-radius:12px;padding:8px 12px;
+    border:1px solid var(--line);background:var(--card2);color:var(--ink);font-weight:700;
+  }
+  .petal-fall{position:absolute;top:-24px;z-index:6;pointer-events:none;border-radius:80% 4px 80% 4px;opacity:0}
+  .next-row{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 4px 6px;flex-wrap:wrap}
+  .seq{display:flex;gap:6px}
+  .seq span{
+    width:44px;height:44px;display:grid;place-items:center;border-radius:12px;
+    font-family:"Noto Serif TC",serif;font-weight:700;font-size:22px;
+    background:var(--card2);border:1px solid var(--line);color:var(--ink-soft);
+    transition:all .25s ease;
+  }
+  .seq span.now{background:var(--gold);border-color:var(--gold);color:#fff8e8;transform:translateY(-3px) scale(1.08);box-shadow:0 6px 16px rgba(201,162,75,.45)}
+  .seq span.done-all{background:color-mix(in srgb,var(--sage) 35%,var(--card2));color:var(--ink)}
+  .next-label{font-size:15px;color:var(--ink-soft);font-weight:700}
+  .next-label b{font-family:"Noto Serif TC",serif;font-size:26px;color:var(--pink-deep)}
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  @media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center}
+  .stat .num{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;line-height:1.15}
+  .stat .lbl{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+  .progress{height:14px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin-top:12px}
+  .progress>i{display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,var(--sage),var(--blue),var(--pink),var(--gold));
+    transition:width .35s ease}
+  .rounds-line{text-align:center;color:var(--ink-soft);font-size:14px;margin:10px 0 2px}
+  .rounds-line b{color:var(--gold);font-family:"Noto Serif TC",serif}
+  /* ---------- controls ---------- */
+  .controls{padding:18px}
+  .controls h2{margin:0 0 4px;font-family:"Noto Serif TC",serif;font-size:20px;letter-spacing:.05em}
+  .controls .sub{margin:0 0 14px;color:var(--ink-soft);font-size:14px;line-height:1.6}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+  @media (max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}}
+  .tabs button{
+    border:1px solid var(--line);background:var(--card2);color:var(--ink-soft);
+    border-radius:14px;padding:10px 4px;font-weight:700;font-size:15px;
+    display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;justify-content:center;
+  }
+  .tabs button svg{width:20px;height:20px}
+  .tabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  @media (prefers-color-scheme: dark){.tabs button[aria-selected="true"]{color:#1d2730}}
+  .panel{display:none}
+  .panel.active{display:block}
+  .big-btn{
+    width:100%;border:none;border-radius:16px;padding:15px 16px;
+    font-size:17px;font-weight:700;letter-spacing:.04em;color:#fff;
+    background:linear-gradient(135deg,var(--pink-deep),var(--pink));
+    box-shadow:0 8px 20px rgba(169,111,104,.35);
+  }
+  .big-btn.blue{background:linear-gradient(135deg,var(--blue-deep),var(--blue));box-shadow:0 8px 20px rgba(93,132,153,.35)}
+  .big-btn.sage{background:linear-gradient(135deg,var(--sage-deep),var(--sage));box-shadow:0 8px 20px rgba(111,143,108,.35)}
+  .big-btn.gold{background:linear-gradient(135deg,#b08c35,var(--gold));box-shadow:0 8px 20px rgba(201,162,75,.4)}
+  .big-btn:active{transform:scale(.985)}
+  .big-btn[disabled]{opacity:.55;cursor:default}
+  .ghost-btn{
+    width:100%;border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+    border-radius:16px;padding:12px 16px;font-weight:700;font-size:15px;margin-top:10px;
+  }
+  .status{margin:12px 0 0;font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
+  .status b{color:var(--ink)}
+  .status.err{color:var(--pink-deep)}
+  .privacy{
+    margin:14px 0 0;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.7;
+    background:color-mix(in srgb,var(--sage) 16%,var(--card2));
+    border:1px solid color-mix(in srgb,var(--sage) 45%,var(--line));color:var(--ink);
+  }
+  .meter-wrap{margin-top:14px}
+  .meter-label{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+  .meter{height:16px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden;position:relative}
+  .meter>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--sage),var(--gold),var(--pink));transition:width .06s linear}
+  .meter .thr{position:absolute;top:0;bottom:0;width:2px;background:var(--pink-deep);opacity:.8}
+  .slider-row{margin-top:16px}
+  .slider-row label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
+  .slider-row label output{color:var(--blue-deep);font-weight:700}
+  input[type="range"]{width:100%;height:36px;accent-color:var(--pink-deep);margin:0}
+  .slider-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);margin-top:-4px}
+  .tap-btn{
+    width:172px;height:172px;border-radius:50%;border:none;margin:8px auto 4px;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;
+    background:radial-gradient(circle at 35% 30%,#e3b8b1,var(--pink) 55%,var(--pink-deep));
+    box-shadow:0 14px 34px rgba(169,111,104,.45),inset 0 -8px 18px rgba(0,0,0,.12);
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;
+  }
+  .tap-btn:active{transform:scale(.96)}
+  .tap-btn .tap-char{font-family:"Noto Serif TC",serif;font-weight:900;font-size:58px;line-height:1}
+  .tap-btn .tap-hint{font-size:13.5px;opacity:.95;letter-spacing:.08em}
+  .center{text-align:center}
+  .file-label{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    border:2px dashed color-mix(in srgb,var(--blue) 60%,var(--line));border-radius:16px;
+    padding:18px 14px;font-weight:700;font-size:16px;color:var(--blue-deep);
+    background:color-mix(in srgb,var(--blue) 10%,var(--card2));cursor:pointer;min-height:60px;text-align:center;
+  }
+  .file-name{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0;word-break:break-all;line-height:1.5}
+  audio{width:100%;margin-top:12px;min-height:44px}
+  .demo-note{
+    display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:700;
+    background:color-mix(in srgb,var(--gold) 22%,var(--card2));color:var(--ink);
+    border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));
+  }
+  .how{margin-top:18px;padding:16px 18px}
+  .how h3{margin:0 0 8px;font-family:"Noto Serif TC",serif;font-size:17px}
+  .how ol{margin:0;padding-left:22px;color:var(--ink-soft);font-size:14.5px;line-height:1.85}
+  .danger-zone{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  .danger-zone .ghost-btn{flex:1;margin-top:0;min-width:140px}
+  .confirm-box{display:none;margin-top:12px;padding:14px;border-radius:14px;
+    background:color-mix(in srgb,var(--pink) 14%,var(--card2));
+    border:1px solid color-mix(in srgb,var(--pink) 50%,var(--line));font-size:14.5px;line-height:1.6}
+  .confirm-box.show{display:block}
+  .confirm-box .row{display:flex;gap:10px;margin-top:12px}
+  .confirm-box button{flex:1;border-radius:12px;font-weight:700;padding:11px}
+  .confirm-yes{border:none;background:var(--pink-deep);color:#fff}
+  .confirm-no{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  /* completion */
+  .complete{display:none;margin-top:16px;padding:20px 18px;text-align:center;
+    background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 20%,var(--card)),var(--card));
+    border:1px solid var(--gold-soft)}
+  .complete.show{display:block}
+  .complete h2{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:26px;letter-spacing:.1em;color:var(--gold)}
+  .complete p{margin:0 0 16px;color:var(--ink-soft);line-height:1.8;font-size:15px}
+  .complete .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:480px){.complete .row{grid-template-columns:1fr}}
+  .complete .big-btn{margin:0}
+  footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:22px;letter-spacing:.08em;line-height:1.9}
+  .version-label{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:99px;font-size:13px;font-weight:700;
+    background:color-mix(in srgb,var(--gold) 20%,var(--card));border:1px solid var(--gold-soft);color:var(--ink)}
+  .inapp-notice{display:none;margin:0 0 16px;padding:14px 16px;border-radius:16px;font-size:14.5px;line-height:1.75;
+    background:color-mix(in srgb,var(--pink) 16%,var(--card));border:1px solid color-mix(in srgb,var(--pink) 55%,var(--line));color:var(--ink)}
+  .inapp-notice.show{display:block}
+  .state-line{margin:12px 0 0;padding:10px 14px;border-radius:12px;font-size:14.5px;font-weight:700;line-height:1.65;
+    background:color-mix(in srgb,var(--blue) 14%,var(--card2));border:1px solid var(--line);color:var(--ink);word-break:break-all}
+  .err-code{display:block;margin-top:6px;font-size:12.5px;font-weight:400;color:var(--ink-soft);word-break:break-all}
+  .selfcheck{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+  .selfcheck h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:17px}
+  .selfcheck .sub2{margin:0 0 12px;color:var(--ink-soft);font-size:14px;line-height:1.65}
+  .check-results{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--card2);
+    border:1px solid var(--line);font-size:14px;line-height:1.85;word-break:break-all;white-space:pre-wrap}
+  .check-results.show{display:block}
+  .check-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:520px){.check-btns{grid-template-columns:1fr}}
+  .check-btns .big-btn,.check-btns .ghost-btn{margin-top:0}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){
+    .progress>i,.seq span{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>一字一佛</h1>
+    <p>南無阿彌陀佛 · 一字一字自由落體，跌落佛像身上自然堆成一尊阿彌陀佛</p>
+    <span class="version-label">版本：自然堆疊版 · 瀏覽器加強版</span>
+  </header>
+  <div class="inapp-notice" id="inappNotice" role="alert"></div>
+  <div class="inapp-notice" id="embedNotice" role="alert">
+    <span id="embedNoticeText"><b>呢一頁而家畀外層頁面嵌入住，咪高峰可能畀外層頁面擋住咗。</b>如果係咁，就算喺瀏覽器開咗咪高峰權限都用唔到。請複製呢一頁嘅連結，貼去 Chrome 直接開啟（唔好喺其他 App 入面開），跳出嵌入再玩；如果都唔得，請撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇。</span>
+  </div>
+
+  <div class="layout">
+    <section>
+      <div class="card stage-card">
+        <div class="stage" id="stage">
+          <canvas id="cv" width="1280" height="1760" aria-label="由「南無阿彌陀佛」六個字自由落體跌落、自然堆疊成的阿彌陀佛佛像"></canvas>
+        </div>
+        <div class="next-row">
+          <span class="next-label" id="nextLabel">下一個字</span>
+          <div class="seq" id="seq" aria-label="南無阿彌陀佛次序">
+            <span>南</span><span>無</span><span>阿</span><span>彌</span><span>陀</span><span>佛</span>
+          </div>
+          <button class="fall-toggle" id="fallToggle" type="button" aria-pressed="true">落體動畫：開</button>
+        </div>
+      </div>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat"><div class="num" id="stCount">0</div><div class="lbl">已堆字數 / 648</div></div>
+        <div class="stat"><div class="num" id="stRecite">0</div><div class="lbl">已完成句數 / 108</div></div>
+        <div class="stat"><div class="num" id="stLeft">648</div><div class="lbl">還差字數</div></div>
+        <div class="stat"><div class="num" id="stPct">0%</div><div class="lbl">完成進度</div></div>
+      </div>
+      <div class="progress" role="progressbar" aria-label="佛像完成進度" aria-valuemin="0" aria-valuemax="648" aria-valuenow="0" id="progressBar"><i id="progressFill"></i></div>
+      <p class="rounds-line">已圓滿完成 <b id="stRounds">0</b> 尊佛像 · 進度會自動記喺呢部裝置，離開再返嚟可以繼續</p>
+
+      <div class="card complete" id="completeBox">
+        <h2>圓滿完成</h2>
+        <p>108 句「南無阿彌陀佛」，648 個字堆成一尊阿彌陀佛，蓮花已經打開。<br />願以此功德，莊嚴佛淨土。</p>
+        <div class="row">
+          <button class="big-btn gold" id="downloadBtn" type="button">下載完成圖（PNG）</button>
+          <button class="big-btn sage" id="newRoundBtn" type="button">再堆一尊</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card controls">
+        <h2>點樣堆字？</h2>
+        <p class="sub">揀一種方式，每念啱一個字／每撳一下，就有一個字由上面自由落體跌落佛像身上，彈一彈、碌一碌，自然堆疊上去——唔係整齊排版，每個字角度大小都唔同。由蓮花座開始慢慢堆成佛像。第一關：108 句，共 648 個字。</p>
+
+        <div class="tabs" role="tablist" aria-label="堆字方式">
+          <button type="button" role="tab" id="tab-strict" aria-selected="true" aria-controls="panel-strict" data-mode="strict">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
+            嚴格認字
+          </button>
+          <button type="button" role="tab" id="tab-mic" aria-selected="false" aria-controls="panel-mic" data-mode="mic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>
+            聲量練習
+          </button>
+          <button type="button" role="tab" id="tab-upload" aria-selected="false" aria-controls="panel-upload" data-mode="upload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            上載錄音
+          </button>
+          <button type="button" role="tab" id="tab-manual" aria-selected="false" aria-controls="panel-manual" data-mode="manual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.5 1.5 0 0 1 3 0v5m0-6.5a1.5 1.5 0 0 1 3 0V10m0-5a1.5 1.5 0 0 1 3 0v7c0 5-3 9-8 9S4 17.5 3 13l-1-4.5C1.7 7 3.5 6 4.6 7L6 8.5V6a1.5 1.5 0 0 1 3 0"/></svg>
+            手動 · 示範
+          </button>
+        </div>
+
+        <!-- strict speech recognition -->
+        <div class="panel active" id="panel-strict" role="tabpanel" aria-labelledby="tab-strict">
+          <span class="demo-note">嚴格認字 — 念啱「南無阿彌陀佛」先出字，講其他嘢唔會加字</span>
+          <div class="lang-row">
+            <label for="langSelect">認字語言</label>
+            <select id="langSelect" aria-label="認字語言">
+              <option value="yue" selected>廣東話</option>
+              <option value="zh-TW">國語</option>
+            </select>
+          </div>
+          <button class="big-btn blue" id="strictBtn" type="button">開啟嚴格認字，開始念佛</button>
+          <p class="state-line" id="strictState">嚴格認字狀態：未開始</p>
+          <p class="status" id="langInUse">目前認字語言：廣東話（yue-Hant-HK），唔支援時會自動試 zh-HK，再試 zh-TW。</p>
+          <p class="status" id="strictStatus">撳上面個掣，容許使用咪高峰之後，就可以開始念「南無阿彌陀佛」。系統會按次序認字：下一個字要念啱，先會有字跌落嚟堆成佛像；講其他說話唔會加字。</p>
+          <div class="heard-box" aria-live="polite">
+            <span class="heard-lbl">聽到：</span><span id="heardText">（未開始）</span>
+            <span class="hint" id="strictHint">請念：南無阿彌陀佛</span>
+          </div>
+          <p class="privacy"><b>私隱說明：</b>嚴格認字用嘅係你部裝置／瀏覽器提供嘅語音辨識服務，視乎瀏覽器，聲音可能會傳去該服務處理，唔保證只喺裝置入面完成。呢個空間本身<b>唔會儲存你嘅錄音或者辨識文字</b>。如果想完全唔經辨識服務，可以用「聲量練習」（只睇聲量、唔認字）。</p>
+        </div>
+
+        <!-- volume-only microphone practice -->
+        <div class="panel" id="panel-mic" role="tabpanel" aria-labelledby="tab-mic">
+          <span class="demo-note">聲量練習（任何聲音都會出字）— 唔係認字</span>
+          <button class="big-btn blue" id="micBtn" type="button">開啟咪高峰（聲量練習）</button>
+          <p class="status" id="micStatus">呢個模式只係睇聲量大小，<b>任何聲音都會出字</b>，唔會分辨你講咩。撳上面個掣，容許使用咪高峰之後，每發出一個聲，就會有一個字跌落嚟，按「南、無、阿、彌、陀、佛」次序堆成佛像。想真係認字，請用「嚴格認字」。</p>
+          <div class="meter-wrap" id="micMeterWrap" hidden>
+            <div class="meter-label"><span>而家嘅聲量</span><span id="micState">聆聽中</span></div>
+            <div class="meter"><i id="micMeter"></i><span class="thr" id="micThr"></span></div>
+          </div>
+          <p class="privacy"><b>私隱安心：</b>聲量練習只會喺你呢部裝置即時分析聲量大小。<b>唔會錄音、唔會儲存、唔會上傳</b>，亦唔會辨識你講嘅內容。</p>
+          <p class="status">如果手機 App 或瀏覽器唔畀用咪高峰，唔緊要——用「上載錄音」或者「手動 · 示範」，一樣可以完整堆好成尊佛像。</p>
+        </div>
+
+        <!-- upload -->
+        <div class="panel" id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
+          <span class="demo-note">上載錄音（聲量模式）— 錄音入面任何聲音都會出字，唔係認字</span>
+          <label class="file-label" for="audioFile">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            揀一段念佛錄音
+          </label>
+          <input class="sr-only" type="file" id="audioFile" accept="audio/*" aria-label="揀一段念佛錄音檔案" />
+          <p class="file-name" id="fileName">未揀檔案。可以揀手機入面一段念「南無阿彌陀佛」嘅錄音（MP3、M4A、WAV 等）。</p>
+          <audio id="audioEl" controls preload="metadata" hidden></audio>
+          <p class="status" id="uploadStatus">揀好錄音之後撳播放，錄音入面每有一個聲音，佛像上面就會多一個字跌落嚟，同步堆上去。呢個模式只睇聲量，唔會分辨錄音講咩字。</p>
+          <p class="privacy"><b>私隱安心：</b>錄音檔案只會喺你呢部裝置播放同分析聲量，<b>唔會上傳</b>去任何地方。</p>
+        </div>
+
+        <!-- manual / demo -->
+        <div class="panel" id="panel-manual" role="tabpanel" aria-labelledby="tab-manual">
+          <span class="demo-note">手動 · 示範 — 撳掣或者自動出字，唔使開咪</span>
+          <div class="center">
+            <button class="tap-btn" id="tapBtn" type="button" aria-label="撳一下，加一個字">
+              <span class="tap-char" id="tapChar">南</span>
+              <span class="tap-hint">撳一下 · 加一字</span>
+            </button>
+            <p class="status">每撳一下加一個字；用電腦可以撳空白鍵（Space）。</p>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--line);margin:18px 0" />
+          <span class="demo-note">示範模式 — 自動出字，唔係念佛錄音</span>
+          <button class="big-btn sage" id="demoBtn" type="button" aria-pressed="false">開始自動示範</button>
+          <div class="slider-row">
+            <label for="demoSpeed">示範速度 <output id="demoSpeedOut">每秒 2 字</output></label>
+            <input type="range" id="demoSpeed" min="1" max="12" step="1" value="2" />
+            <div class="slider-ends"><span>慢</span><span>快</span></div>
+          </div>
+          <p class="status">示範模式會靜靜雞自動加字，畀你預先睇下佛像點樣逐字成形；唔會發出任何念佛聲音。</p>
+        </div>
+
+        <div class="slider-row" id="sensRow" style="display:none">
+          <label for="sensitivity">聲音靈敏度 <output id="sensOut">中</output></label>
+          <input type="range" id="sensitivity" min="1" max="10" step="1" value="5" />
+          <div class="slider-ends"><span>低（要大聲啲先計）</span><span>高（細聲都計）</span></div>
+          <p class="status" style="margin-top:6px">如果漏計字，調高靈敏度；如果雜音都計埋，調低靈敏度。只適用於聲量練習同上載錄音兩個聲量模式。</p>
+        </div>
+
+        <div class="selfcheck">
+          <h3>自我檢查（喺瀏覽器玩唔到時用）</h3>
+          <p class="sub2">撳「開始自我檢查」，睇下呢個瀏覽器支唔支援咪高峰同語音辨識；再撳「咪高峰聲量測試」對住咪講嘢，睇聲量條有冇郁——咁可以分得出係咪高峰問題定語音辨識服務問題。檢查結果可以複製畀 San 睇。</p>
+          <div class="check-btns">
+            <button class="big-btn gold" id="selfCheckBtn" type="button">開始自我檢查</button>
+            <button class="ghost-btn" id="copyCheckBtn" type="button">複製檢查結果</button>
+          </div>
+          <div class="check-results" id="checkResults" aria-live="polite"></div>
+          <button class="big-btn blue" id="micTestBtn" type="button" style="margin-top:12px">咪高峰聲量測試（唔認字）</button>
+          <div class="meter-wrap" id="micTestWrap" hidden>
+            <div class="meter-label"><span>測試聲量（講嘢時應該郁）</span><span id="micTestState">聆聽中</span></div>
+            <div class="meter"><i id="micTestMeter"></i></div>
+          </div>
+          <p class="status" id="micTestStatus">聲量測試只喺呢部裝置睇聲量，唔錄音、唔上傳、唔認字。</p>
+        </div>
+      </div>
+
+      <div class="card how">
+        <h3>玩法</h3>
+        <ol>
+          <li>用「嚴格認字」念一句「南無阿彌陀佛」，念啱嘅字會按次序逐個由上面自由落體跌落嚟；講其他說話唔會加字。</li>
+          <li>啲字跌落蓮花座開始自然堆疊，互相重疊，慢慢堆成袈裟、雙手、佛頭，最後係光圈。</li>
+          <li>念滿 108 句（648 個字），佛像圓滿，蓮花打開，仲可以下載完成圖。</li>
+          <li>中途離開都唔怕，進度會記喺呢部裝置，返嚟繼續堆。</li>
+        </ol>
+        <div class="danger-zone">
+          <button class="ghost-btn" id="downloadBtn2" type="button">下載目前佛像圖</button>
+          <button class="ghost-btn" id="resetBtn" type="button">重置目前進度</button>
+        </div>
+        <div class="confirm-box" id="confirmBox">
+          確定要清除目前呢尊佛像嘅進度，由頭再堆過？（已圓滿完成嘅尊數會保留。）
+          <div class="row">
+            <button class="confirm-yes" id="resetYes" type="button">確定重置</button>
+            <button class="confirm-no" id="resetNo" type="button">取消</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>一字一佛 · 試玩版 · 版本：自然堆疊版 · 瀏覽器加強版<br />南無阿彌陀佛</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CHARS = ["南","無","阿","彌","陀","佛"];
+  var TOTAL = 648;
+  var LW = 640, LH = 880;
+  var SX = 305, SH = 800, GY = 30; /* statue mask -> canvas mapping */
+  var DEFAULT_SEED = 20261231;
+  var LS_KEY = "yi-zi-yi-fo-v1";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- build the 648-cell Buddha silhouette ---------- */
+  /* Buddha silhouette mask: x in [-1,1], y in [0,1] */
+  function inHalo(x,y){ var r=Math.sqrt(Math.pow(x/0.58,2)+Math.pow((y-0.235)/0.205,2)); return r>0.84 && r<1.0; }
+  function inHead(x,y){
+    if (Math.sqrt(Math.pow(x/0.32,2)+Math.pow((y-0.225)/0.115,2))<1) return true;
+    if (Math.sqrt(Math.pow(x/0.105,2)+Math.pow((y-0.125)/0.04,2))<1) return true; /* topknot */
+    var ex=[-0.36,0.36];
+    for (var i=0;i<2;i++) if (Math.sqrt(Math.pow((x-ex[i])/0.05,2)+Math.pow((y-0.29)/0.065,2))<1) return true; /* ears */
+    return false;
+  }
+  function inBody(x,y){
+    if (y<0.345 || y>0.825) return false;
+    var t=(y-0.345)/0.48;
+    var hw=0.34+0.31*Math.sin(Math.pow(Math.min(t*1.1,1),0.85)*Math.PI/2);
+    if (y<0.425) hw*=0.70+0.30*(y-0.345)/0.08;
+    return Math.abs(x)<hw;
+  }
+  function inLap(x,y){ return Math.sqrt(Math.pow(x/0.46,2)+Math.pow((y-0.755)/0.08,2))<1; }
+  function inLotus(x,y){
+    if (y<0.815 || y>0.97) return false;
+    var t=(y-0.815)/0.155, hw=0.87-0.26*t*t;
+    var top=0.815+0.024*(1-Math.abs(x)/0.92)+0.010*Math.cos(x*10);
+    return Math.abs(x)<hw && y>=top;
+  }
+  function zoneOf(x,y){
+    if (inHalo(x,y)) return "halo";
+    if (inHead(x,y)) return "head";
+    if (y>=0.83 && inLotus(x,y)) return "lotus";
+    if (Math.sqrt(Math.pow(x/0.185,2)+Math.pow((y-0.755)/0.052,2))<1) return "hands";
+    if (inBody(x,y) || inLap(x,y)){
+      var sash = x + (y-0.45)*1.1;
+      if (sash>-0.02 && sash<0.14 && y>0.40) return "sash";
+      return "robe";
+    }
+    if (inLotus(x,y)) return "lotus";
+    return null;
+  }
+  /* ---------- organic pile: 648 resting spots, seeded & stable ----------
+     Characters rest where they land on the statue: random points inside the
+     silhouette mask (small minimum spacing only), each with its own jitter,
+     rotation, size, weight and colour variation, overlapping neighbours.
+     Filling order is broadly bottom-up (lotus -> robe -> head -> halo) but
+     shuffled within horizontal bands, with a slight centre mound, so the
+     statue grows like a pile rather than scanning in rows. The same seed
+     always produces the same pile, so saved progress maps back exactly. */
+  var PALETTE = {
+    halo:["#c9a24b","#d4af5e","#b98f3a","#e0bc6e","#c39a45"],
+    head:["#cf9a72","#d9ab7e","#c08d68","#e3ba8f","#d3a583"],
+    hands:["#cf9a72","#d9ab7e","#d3a583"],
+    sash:["#c58b84","#bd7f78","#d09a93","#b4756e"],
+    robe:["#7d9fb0","#8aabba","#7195a8","#93b3c0"],
+    robePink:["#c58b84","#d09a93"],
+    robeSage:["#8fae8b","#7d9b7a","#9db894"],
+    lotusPink:["#c58b84","#d09a93","#bd7f78","#d9a7a0"],
+    lotusSage:["#8fae8b","#7d9b7a","#a8bfa5"]
+  };
+  var ZONE_BASE = {halo:25, head:27, hands:27, robe:29, sash:29, lotus:31};
+  var ZONE_DELAY = {lotus:0, robe:0.04, sash:0.04, hands:0.06, head:0.20, halo:0.27};
+  function mulberry32(a){
+    return function(){
+      a|=0; a=a+0x6D2B79F5|0;
+      var t=Math.imul(a^a>>>15,1|a);
+      t=t+Math.imul(t^t>>>7,61|t)^t;
+      return ((t^t>>>14)>>>0)/4294967296;
+    };
+  }
+  function buildCells(seed){
+    var rng=mulberry32((seed>>>0)||DEFAULT_SEED);
+    var pts=[], attempts=0;
+    while (pts.length<TOTAL && attempts<300000){
+      attempts++;
+      var md = attempts<4000?17 : attempts<9000?15 : attempts<16000?13 : attempts<26000?11 : 9;
+      var x=-0.95+rng()*1.9, y=rng()*0.98;
+      var zone=zoneOf(x,y);
+      if (!zone) continue;
+      var cx=LW/2+x*SX, cy=GY+y*SH, ok=true;
+      for (var i=0;i<pts.length;i++){
+        var dx=cx-pts[i].cx, dy=cy-pts[i].cy;
+        if (dx*dx+dy*dy<md*md){ ok=false; break; }
+      }
+      if (ok) pts.push({x:x,y:y,zone:zone,cx:cx,cy:cy});
+    }
+    var list=pts.map(function(p){
+      var pal;
+      if (p.zone==="robe"){
+        var patch=Math.sin(p.x*7.3+1.7)*Math.cos(p.y*11.0-0.6);
+        if (patch>0.55 && rng()<0.8) pal=PALETTE.robePink;
+        else if (patch<-0.55 && rng()<0.8) pal=PALETTE.robeSage;
+        else pal=PALETTE.robe;
+      }else if (p.zone==="lotus"){
+        var seg=Math.floor((p.x+0.92)/0.28)%2===0;
+        if (rng()<0.18) seg=!seg;
+        pal=seg?PALETTE.lotusPink:PALETTE.lotusSage;
+      }else{
+        pal=PALETTE[p.zone];
+      }
+      var mound=(p.zone==="lotus"||p.zone==="robe"||p.zone==="sash"||p.zone==="hands")
+        ? 0.05*(1-Math.abs(p.x)) : 0;
+      var wr=rng();
+      return {
+        x:p.x, y:p.y, zone:p.zone, cx:p.cx, cy:p.cy,
+        color:pal[Math.floor(rng()*pal.length)],
+        size:ZONE_BASE[p.zone]*(0.75+rng()*0.70),
+        rot:-28+rng()*56,
+        alpha:0.82+rng()*0.18,
+        weight:wr<0.25?600:(wr<0.75?700:900),
+        key:p.y-ZONE_DELAY[p.zone]+(rng()-0.5)*0.11+mound
+      };
+    });
+    list.sort(function(a,b){ return b.key-a.key; });
+    list.forEach(function(cell,i){ cell.index=i; cell.ch=CHARS[i%6]; });
+    return list;
+  }
+
+  /* ---------- state ---------- */
+  var count=0, rounds=0, generation=0, completedCounted=false, seed=DEFAULT_SEED;
+  var landedFlags=[];
+  var openAmount=0, glowPulse=0;
+  try{
+    var saved=JSON.parse(localStorage.getItem(LS_KEY)||"null");
+    if (saved){
+      count=Math.max(0,Math.min(TOTAL, saved.count|0));
+      rounds=Math.max(0, saved.rounds|0);
+      if (typeof saved.seed==="number" && isFinite(saved.seed) && saved.seed) seed=saved.seed>>>0;
+      completedCounted = count>=TOTAL;
+      if (count>=TOTAL) openAmount=1;
+    }
+  }catch(e){}
+  var cells=buildCells(seed);
+  for (var li=0;li<TOTAL;li++) landedFlags.push(li<count);
+  function save(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify({count:count, rounds:rounds, seed:seed})); }catch(e){}
+  }
+
+  /* ---------- DOM ---------- */
+  function $(id){return document.getElementById(id);}
+  var stage=$("stage"), cv=$("cv"), ctx=cv.getContext("2d");
+  ctx.scale(2,2);
+  var seqEls=$("seq").children;
+
+  /* ---------- drawing ---------- */
+  function drawPetals(c, open, alpha){
+    var baseY=GY+0.94*SH, cx=LW/2;
+    var petals=[-3,-2,-1,0,1,2,3];
+    petals.forEach(function(i){
+      var spread=i*(62+open*26);
+      var lift=Math.abs(i)*(10-open*4);
+      var rot=i*(0.34+open*0.30);
+      c.save();
+      c.translate(cx+spread, baseY+lift);
+      c.rotate(rot);
+      c.globalAlpha=alpha;
+      c.fillStyle=(i%2===0)?"#d9a7a0":"#a8bfa5";
+      c.beginPath();
+      c.moveTo(0,26);
+      c.bezierCurveTo(-34,6,-30,-44,0,-66);
+      c.bezierCurveTo(30,-44,34,6,0,26);
+      c.fill();
+      c.globalAlpha=alpha*0.5; c.strokeStyle="#ffffff"; c.lineWidth=2;
+      c.beginPath(); c.moveTo(0,18); c.quadraticCurveTo(0,-20,0,-54); c.stroke();
+      c.restore();
+    });
+    c.globalAlpha=1;
+  }
+  function isFilled(filled,i){ return Array.isArray(filled) ? !!filled[i] : i<filled; }
+  function zoneFill(zone, filled){
+    var total=0, got=0;
+    for (var i=0;i<cells.length;i++) if (cells[i].zone===zone){ total++; if (isFilled(filled,i)) got++; }
+    return total?got/total:0;
+  }
+  /* Very faint silhouette guide only — no grid, no placeholder glyphs —
+     so the pile itself forms the statue. */
+  function drawGuide(c){
+    var cx=LW/2;
+    c.save();
+    c.globalAlpha=0.13; c.strokeStyle="#c9a24b"; c.lineWidth=20;
+    c.beginPath(); c.ellipse(cx, GY+0.235*SH, 0.58*SX, 0.205*SH, 0, 0, Math.PI*2); c.stroke();
+    c.globalAlpha=0.07; c.fillStyle="#d9a066";
+    c.beginPath(); c.ellipse(cx, GY+0.225*SH, 0.32*SX, 0.115*SH, 0, 0, Math.PI*2); c.fill();
+    c.beginPath(); c.ellipse(cx, GY+0.125*SH, 0.105*SX, 0.04*SH, 0, 0, Math.PI*2); c.fill();
+    c.globalAlpha=0.06; c.fillStyle="#7fa3b5";
+    c.beginPath();
+    c.moveTo(cx-76, GY+0.355*SH);
+    c.bezierCurveTo(cx-140, GY+0.42*SH, cx-196, GY+0.58*SH, cx-206, GY+0.825*SH);
+    c.quadraticCurveTo(cx, GY+0.875*SH, cx+206, GY+0.825*SH);
+    c.bezierCurveTo(cx+196, GY+0.58*SH, cx+140, GY+0.42*SH, cx+76, GY+0.355*SH);
+    c.quadraticCurveTo(cx, GY+0.325*SH, cx-76, GY+0.355*SH);
+    c.fill();
+    c.globalAlpha=0.10; c.strokeStyle="#7fa3b5"; c.lineWidth=2; c.stroke();
+    c.globalAlpha=0.08; c.fillStyle="#c58b84";
+    c.beginPath(); c.ellipse(cx, GY+0.895*SH, 0.87*SX, 0.078*SH, 0, 0, Math.PI*2); c.fill();
+    c.restore();
+  }
+  function drawStatue(c, filled, open, glow){
+    var i, cell;
+    var headCx=LW/2, headCy=GY+0.225*SH;
+    var g=c.createRadialGradient(headCx,headCy,10,headCx,headCy,320);
+    g.addColorStop(0,"rgba(230,207,154,"+(0.20+0.45*glow)+")");
+    g.addColorStop(1,"rgba(230,207,154,0)");
+    c.fillStyle=g; c.fillRect(0,0,LW,LH);
+    drawGuide(c);
+    drawPetals(c, open, 0.34);
+    /* piled characters in arrival order, so later ones land on top */
+    c.textAlign="center"; c.textBaseline="middle";
+    for (i=0;i<cells.length;i++){
+      if (!isFilled(filled,i)) continue;
+      cell=cells[i];
+      c.save();
+      c.translate(cell.cx, cell.cy);
+      c.rotate(cell.rot*Math.PI/180);
+      c.globalAlpha=cell.alpha;
+      c.fillStyle=cell.color;
+      c.font=cell.weight+" "+cell.size.toFixed(1)+"px 'Noto Serif TC',serif";
+      c.fillText(cell.ch, 0, 1);
+      c.restore();
+    }
+    c.globalAlpha=1;
+    /* golden halo glow as the statue nears completion */
+    if (glow>0.55){
+      c.save();
+      c.globalAlpha=(glow-0.55)*0.55;
+      c.strokeStyle="#e6cf9a"; c.lineWidth=24;
+      c.shadowColor="rgba(201,162,75,0.8)"; c.shadowBlur=34;
+      c.beginPath(); c.ellipse(headCx, GY+0.235*SH, 0.58*SX, 0.205*SH, 0, 0, Math.PI*2); c.stroke();
+      c.restore();
+    }
+    /* robe collar */
+    var bodyF=zoneFill("robe",filled);
+    if (bodyF>0.8){
+      c.save(); c.globalAlpha=Math.min(1,(bodyF-0.8)/0.2)*0.75;
+      c.strokeStyle="#8a5a52"; c.lineWidth=4; c.lineCap="round";
+      var neckY=GY+0.355*SH, chestY=GY+0.50*SH;
+      c.beginPath();
+      c.moveTo(headCx-52,neckY); c.quadraticCurveTo(headCx-10,chestY-30,headCx,chestY);
+      c.quadraticCurveTo(headCx+10,chestY-30,headCx+52,neckY);
+      c.stroke(); c.restore();
+    }
+    /* alms bowl in hands */
+    var handF=zoneFill("hands",filled);
+    if (handF>0.4){
+      c.save(); c.globalAlpha=Math.min(1,(handF-0.4)/0.6);
+      var bowlY=GY+0.755*SH;
+      c.fillStyle="#b08c35";
+      c.beginPath(); c.ellipse(headCx,bowlY,34,15,0,0,Math.PI); c.fill();
+      c.fillStyle="#e6cf9a";
+      c.beginPath(); c.ellipse(headCx,bowlY,34,8,0,0,Math.PI*2); c.fill();
+      c.restore();
+    }
+    /* gentle face */
+    var headF=zoneFill("head",filled);
+    if (headF>0.55){
+      c.save(); c.globalAlpha=Math.min(1,(headF-0.55)/0.45)*0.9;
+      c.strokeStyle="#6b4a3a"; c.lineWidth=4.5; c.lineCap="round";
+      var eyeY=headCy-2, eyeDx=42;
+      [-1,1].forEach(function(s){
+        c.beginPath(); c.arc(headCx+s*eyeDx, eyeY-8, 15, Math.PI*0.15, Math.PI*0.85); c.stroke();
+        c.beginPath(); c.arc(headCx+s*eyeDx, eyeY-34, 17, Math.PI*1.15, Math.PI*1.85); c.stroke();
+      });
+      c.beginPath(); c.arc(headCx, headCy+34, 20, Math.PI*0.2, Math.PI*0.8); c.stroke();
+      c.fillStyle="#b08c35";
+      c.beginPath(); c.arc(headCx, headCy-38, 6, 0, Math.PI*2); c.fill();
+      c.fillStyle="rgba(217,167,160,0.65)";
+      [-1,1].forEach(function(s){
+        c.beginPath(); c.ellipse(headCx+s*68, headCy+30, 15, 9, 0, 0, Math.PI*2); c.fill();
+      });
+      c.restore();
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,LW,LH);
+    var progress=count/TOTAL;
+    var glow=progress*0.7 + (count>=TOTAL ? 0.3+0.18*Math.sin(glowPulse) : 0);
+    drawStatue(ctx, landedFlags, openAmount, Math.min(1,glow));
+  }
+
+  /* ---------- UI refresh ---------- */
+  function refresh(){
+    $("stCount").textContent=count;
+    $("stRecite").textContent=Math.floor(count/6);
+    $("stLeft").textContent=TOTAL-count;
+    $("stPct").textContent=(count/TOTAL*100).toFixed(count%TOTAL&&count>0?1:0)+"%";
+    $("stRounds").textContent=rounds;
+    $("progressFill").style.width=(count/TOTAL*100)+"%";
+    $("progressBar").setAttribute("aria-valuenow",count);
+    var next=count%6, i;
+    for (i=0;i<6;i++){
+      seqEls[i].className = count>=TOTAL ? "done-all" : (i===next ? "now" : "");
+    }
+    $("nextLabel").innerHTML = count>=TOTAL ? "已經圓滿" : "下一個字 <b>「"+CHARS[next]+"」</b>";
+    $("tapChar").textContent = count>=TOTAL ? "佛" : CHARS[next];
+    $("completeBox").className = "card complete" + (count>=TOTAL ? " show" : "");
+    draw();
+  }
+
+  /* ---------- free-fall character (自由落體) ---------- */
+  var fallEnabled=!reduced, falling=0, MAX_FALLING=14, fallSeq=0, activeFalls={};
+  function updateFallToggle(){
+    var b=$("fallToggle");
+    b.setAttribute("aria-pressed", fallEnabled?"true":"false");
+    b.textContent="落體動畫："+(fallEnabled?"開":"關");
+  }
+  $("fallToggle").addEventListener("click",function(){
+    fallEnabled=!fallEnabled;
+    updateFallToggle();
+  });
+  updateFallToggle();
+  function landingSparkle(tx,ty,color){
+    var colors=[color,"#e6cf9a","#d9a7a0","#a8bfa5"];
+    for (var i=0;i<6;i++){
+      var s=document.createElement("div");
+      s.className="spark";
+      s.style.background=colors[i%colors.length];
+      stage.appendChild(s);
+      (function(el,idx){
+        var ang=(idx/6)*Math.PI*2 + Math.random()*0.5;
+        var dist=16+Math.random()*16;
+        var dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist*0.6-8;
+        var a=el.animate([
+          {transform:"translate("+tx+"px,"+ty+"px) translate(-50%,-50%) rotate(0deg) scale(1)",opacity:0.95},
+          {transform:"translate("+(tx+dx)+"px,"+(ty+dy)+"px) translate(-50%,-50%) rotate("+(120+Math.random()*160)+"deg) scale(0.4)",opacity:0}
+        ],{duration:420+Math.random()*160,easing:"ease-out"});
+        a.onfinish=function(){el.remove();};
+        setTimeout(function(){el.remove();},800);
+      })(s,i);
+    }
+  }
+  /* Each character free-falls from above the statue, offset sideways from
+     its resting spot, spinning and swaying under accelerating gravity,
+     bounces once on the pile with a small sideways roll, then settles at
+     its own resting angle exactly where the canvas pile keeps it. */
+  function dropChar(cell, idx, gen){
+    function landNow(){
+      if (gen!==generation || landedFlags[idx]) return;
+      landedFlags[idx]=true;
+      draw();
+    }
+    if (!fallEnabled || falling>=MAX_FALLING){ landNow(); return; }
+    var rect=stage.getBoundingClientRect();
+    if (!rect.width){ landNow(); return; }
+    var scaleF=rect.width/LW;
+    var tx=cell.cx*scaleF, ty=cell.cy*scaleF;
+    var offset=(Math.random()<0.5?-1:1)*(14+Math.random()*30)*Math.max(scaleF,0.55);
+    var x=tx+offset;
+    var y=12+Math.random()*26;
+    if (ty-y<70) y=Math.max(8,ty-70);
+    if (ty<56) y=Math.max(6,ty*0.35);
+    var el=document.createElement("div");
+    el.className="fall-char"; el.textContent=cell.ch;
+    el.style.color=cell.color;
+    el.style.fontSize=(cell.size*scaleF)+"px";
+    el.style.fontWeight=cell.weight;
+    stage.appendChild(el);
+    var fallId=++fallSeq;
+    activeFalls[fallId]=true;
+    falling++;
+    var finished=false;
+    function finish(){
+      if (finished) return; finished=true;
+      if (activeFalls[fallId]){ delete activeFalls[fallId]; falling--; }
+      el.remove();
+    }
+    var gravity=rect.height*3.3;
+    var vx=(tx-x)*0.55, vy=0, bounces=0;
+    var rot=cell.rot+(Math.random()*2-1)*55;
+    var rotVel=(Math.random()*2-1)*130;
+    var phase=Math.random()*Math.PI*2;
+    var startY=y, settling=false, settleT0=0, fromX=x, fromY=y, fromRot=rot;
+    var t0=performance.now(), last=t0;
+    function frame(now){
+      if (gen!==generation){ finish(); return; }
+      var dt=Math.min(0.033,(now-last)/1000); last=now;
+      var elapsed=(now-t0)/1000;
+      if (!settling){
+        vy+=gravity*dt;
+        y+=vy*dt;
+        vx+=(tx-x)*2.4*dt;
+        vx*=Math.max(0,1-1.6*dt);
+        x+=vx*dt;
+        rot+=rotVel*dt;
+        rotVel*=Math.max(0,1-0.7*dt);
+        var progress=Math.min(1,Math.max(0,(y-startY)/Math.max(1,ty-startY)));
+        if (progress>0.72) rot+=(cell.rot-rot)*Math.min(1,dt*5);
+        if (y>=ty){
+          y=ty;
+          if (vy>rect.height*0.45 && bounces<1){
+            bounces++; vy=-vy*0.30;
+            vx=(Math.random()*2-1)*30*Math.max(scaleF,0.55);
+            rotVel=(Math.random()*2-1)*90;
+            landingSparkle(tx,ty,cell.color);
+          }else{
+            settling=true; settleT0=now; fromX=x; fromY=y; fromRot=rot;
+            landingSparkle(tx,ty,cell.color);
+          }
+        }
+        var sway=Math.sin(elapsed*6+phase)*5*Math.max(scaleF,0.55)*(1-progress*0.8);
+        var scale=1.35-0.35*progress;
+        el.style.opacity=Math.min(1,elapsed*6);
+        el.style.transform="translate("+(x+sway)+"px,"+y+"px) translate(-50%,-50%) rotate("+rot+"deg) scale("+scale+")";
+        requestAnimationFrame(frame);
+        return;
+      }
+      var p=Math.min(1,(now-settleT0)/200);
+      var e=1-Math.pow(1-p,3);
+      var sx=1+0.16*Math.sin(p*Math.PI), sy=1-0.14*Math.sin(p*Math.PI);
+      el.style.opacity=1;
+      el.style.transform="translate("+(fromX+(tx-fromX)*e)+"px,"+(fromY+(ty-fromY)*e)+"px) translate(-50%,-50%) rotate("+(fromRot+(cell.rot-fromRot)*e)+"deg) scale("+sx+","+sy+")";
+      if (p>=1){ landNow(); finish(); return; }
+      requestAnimationFrame(frame);
+    }
+    el.style.opacity="0";
+    el.style.transform="translate("+x+"px,"+y+"px) translate(-50%,-50%) rotate("+rot+"deg) scale(1.35)";
+    requestAnimationFrame(frame);
+    setTimeout(function(){ if (gen===generation) landNow(); },2800);
+  }
+  function petalRain(){
+    if (reduced) return;
+    var colors=["#d9a7a0","#a8bfa5","#e6cf9a","#9db8c4"];
+    for (var i=0;i<26;i++){
+      var p=document.createElement("div");
+      p.className="petal-fall";
+      var size=10+Math.random()*14;
+      p.style.width=size+"px"; p.style.height=size*1.3+"px";
+      p.style.left=(Math.random()*96)+"%";
+      p.style.background=colors[i%4];
+      stage.appendChild(p);
+      (function(el){
+        var a=el.animate([
+          {transform:"translateY(0) rotate(0deg)",opacity:0},
+          {opacity:0.95,offset:0.12},
+          {transform:"translateY("+(stage.clientHeight*0.92)+"px) translateX("+((Math.random()*70)-35)+"px) rotate("+(240+Math.random()*240)+"deg)",opacity:0.9}
+        ],{duration:2600+Math.random()*1800,delay:Math.random()*700,easing:"ease-in"});
+        a.onfinish=function(){el.remove();};
+        setTimeout(function(){el.remove();},5600);
+      })(p);
+    }
+  }
+
+  /* ---------- core: add one character ---------- */
+  var completeAnim=null;
+  function startCompleteAnim(){
+    var t0=performance.now();
+    function frame(now){
+      glowPulse=(now-t0)/450;
+      openAmount=Math.min(1,(now-t0)/1400);
+      draw();
+      if (count>=TOTAL && !reduced) completeAnim=requestAnimationFrame(frame);
+      else { openAmount=count>=TOTAL?1:0; draw(); }
+    }
+    if (completeAnim) cancelAnimationFrame(completeAnim);
+    completeAnim=requestAnimationFrame(frame);
+  }
+  function onComplete(){
+    stopDemo();
+    if (!completedCounted){ rounds++; completedCounted=true; }
+    save(); refresh();
+    petalRain();
+    startCompleteAnim();
+    $("completeBox").scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+  }
+  function addChar(){
+    if (count>=TOTAL) return false;
+    var idx=count;
+    var cell=cells[idx];
+    count++;
+    var gen=generation;
+    save(); refresh();
+    dropChar(cell, idx, gen);
+    if (count>=TOTAL){
+      setTimeout(function(){ if(gen===generation) onComplete(); }, fallEnabled?950:60);
+    }
+    return true;
+  }
+  /* recognised characters queue: drop one by one, staggered */
+  var acceptQueue=[], acceptTimer=null;
+  function enqueueAccepted(chars){
+    chars.forEach(function(ch){ acceptQueue.push(ch); });
+    pumpAcceptQueue();
+  }
+  function pumpAcceptQueue(){
+    if (acceptTimer || !acceptQueue.length) return;
+    acceptQueue.shift();
+    addChar();
+    if (acceptQueue.length){
+      acceptTimer=setTimeout(function(){ acceptTimer=null; pumpAcceptQueue(); },180);
+    }
+  }
+  function clearAcceptQueue(){
+    acceptQueue=[];
+    if (acceptTimer){ clearTimeout(acceptTimer); acceptTimer=null; }
+  }
+
+  /* ---------- strict word recognition (嚴格認字) ---------- */
+  var VARIANT_MAP={
+    "南":"南","喃":"南","男":"南",
+    "無":"無","无":"無","毋":"無",
+    "阿":"阿","啊":"阿",
+    "彌":"彌","弥":"彌","迷":"彌",
+    "陀":"陀","駝":"陀","佗":"陀",
+    "佛":"佛","彿":"佛"
+  };
+  function normalizeTranscript(text){
+    var out="", i, ch;
+    text=String(text||"");
+    for (i=0;i<text.length;i++){
+      ch=VARIANT_MAP[text.charAt(i)];
+      if (ch) out+=ch; /* punctuation, spaces and other words are dropped */
+    }
+    return out;
+  }
+  /* Only the exact expected next character is consumed; other recognised
+     characters are skipped over (never added, never jump the sequence). */
+  function matchExpectedChunk(chunk, startIndex){
+    var idx=startIndex, accepted=[], i;
+    for (i=0;i<chunk.length;i++){
+      if (idx>=TOTAL) break;
+      if (chunk.charAt(i)===CHARS[idx%6]){ accepted.push(chunk.charAt(i)); idx++; }
+    }
+    return accepted;
+  }
+  function expectedChar(){
+    var idx=count+acceptQueue.length;
+    return idx>=TOTAL ? null : CHARS[idx%6];
+  }
+  var SpeechRecog=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+  var recog=null, strictOn=false, strictUserStopped=true;
+  var recogSession=0, processedLengths={}, restartTimes=[], restartTimer=null;
+  /* Cantonese falls back yue-Hant-HK -> zh-HK -> zh-TW automatically;
+     the manual selector really changes the recognition language. */
+  var langChain=["yue-Hant-HK","zh-HK","zh-TW"], langIndex=0;
+  function resetLangChain(){
+    langChain = $("langSelect").value==="zh-TW" ? ["zh-TW","zh-HK"] : ["yue-Hant-HK","zh-HK","zh-TW"];
+    langIndex=0; updateLangInUse();
+  }
+  function recogLang(){ return langChain[Math.min(langIndex,langChain.length-1)]; }
+  function langName(code){
+    return {"yue-Hant-HK":"廣東話","zh-HK":"中文（香港）","zh-TW":"國語"}[code]||code;
+  }
+  function updateLangInUse(){
+    var el=$("langInUse"); if (!el) return;
+    el.textContent="目前認字語言："+langName(recogLang())+"（"+recogLang()+"）"+
+      (langIndex<langChain.length-1 ? "，唔支援時會自動試 "+langChain.slice(langIndex+1).join("，再試 ")+"。" : "。");
+  }
+  function setStrictState(text){ var el=$("strictState"); if (el) el.textContent="嚴格認字狀態："+text; }
+  var lastMicError="未試", lastRecogError="未試";
+  function isEmbedded(){
+    try{ return window.self!==window.top; }catch(e){ return true; }
+  }
+  function micPolicyAllowed(){
+    try{
+      var pp=document.permissionsPolicy||document.featurePolicy;
+      if (pp && pp.allowsFeature) return pp.allowsFeature("microphone");
+    }catch(e){}
+    return null; /* browser does not expose it */
+  }
+  function embeddingBlocksMic(){ return isEmbedded() && micPolicyAllowed()===false; }
+  function showEmbedNotice(){
+    var n=$("embedNotice"); if (!n) return;
+    if (embeddingBlocksMic()){
+      $("embedNoticeText").innerHTML="<b>呢一頁而家畀外層頁面嵌入住，而且外層頁面冇放行咪高峰（Permissions-Policy 擋住咗）。</b>呢個唔係你嘅瀏覽器權限問題——就算喺瀏覽器開咗咪高峰權限，外層頁面唔放行都用唔到。請複製呢一頁嘅連結，貼去 Chrome 直接開啟，跳出嵌入再玩；如果都唔得，請撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇。";
+    }
+    n.className="inapp-notice show";
+  }
+  /* When the embedding page blocks the mic, say so plainly instead of
+     telling the user to re-grant a permission they already granted. */
+  function deniedGuidance(kind){
+    if (embeddingBlocksMic()){
+      showEmbedNotice();
+      return "<b>咪高峰畀外層嵌入頁面擋住咗，唔係你嘅瀏覽器權限問題。</b>就算喺瀏覽器開咗權限都冇用，要跳出嵌入先用得"+kind+"。請複製連結，貼去 Chrome 直接開啟再試；如果都唔得，撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇。手動、上載錄音同示範照玩到。";
+    }
+    if (isEmbedded()){
+      showEmbedNotice();
+      return "<b>未獲准使用咪高峰。</b>你已經喺瀏覽器開咗權限都唔得，其中一個可能係外層嵌入頁面擋住咗，單靠瀏覽器權限解決唔到。請複製連結，貼去 Chrome 直接開啟，跳出嵌入再試；同時亦可以檢查瀏覽器網址列旁邊嘅網站權限係咪容許咪高峰。如果都唔得，撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇。";
+    }
+    return "<b>未獲准使用咪高峰。</b>請喺瀏覽器網址列旁邊嘅權限設定、或者手機設定入面，容許呢個網站使用咪高峰，然後再撳一次。如果已經開咗權限都唔得，請撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇。";
+  }
+  function errCodeHtml(code){ return '<span class="err-code">錯誤代碼：'+code+'</span>'; }
+  function strictError(code, guidance){
+    setStrictState("出錯："+code);
+    $("strictStatus").className="status err";
+    $("strictStatus").innerHTML=guidance+errCodeHtml(code);
+  }
+  function setStrictUI(on){
+    $("strictBtn").textContent=on?"停止嚴格認字":"開啟嚴格認字，開始念佛";
+    $("strictBtn").className="big-btn "+(on?"sage":"blue");
+  }
+  function strictUnavailable(){
+    strictError("SpeechRecognition not supported",
+      "<b>呢個瀏覽器／App 唔支援嚴格認字（冇 SpeechRecognition）。</b>請複製連結，用 Chrome 開啟呢一頁再用嚴格認字；或者而家用「聲量練習」、「上載錄音」或者「手動 · 示範」，一樣可以完整堆好成尊佛像。亦可以撳下面「開始自我檢查」，複製結果畀 San 睇。");
+    $("strictHint").textContent="嚴格認字暫時用唔到，請揀其他玩法，或者用 Chrome 再試。";
+  }
+  function stopStrict(note){
+    strictOn=false; strictUserStopped=true;
+    if (restartTimer){ clearTimeout(restartTimer); restartTimer=null; }
+    if (recog){ try{recog.stop();}catch(e){} }
+    setStrictUI(false);
+    setStrictState("已停止");
+    if (note){ $("strictStatus").className="status"; $("strictStatus").textContent=note; }
+  }
+  /* Restart after the browser ends recognition by itself, with a
+     350-600ms delay and a cap so Android cannot loop forever. */
+  function scheduleRestart(session){
+    if (!strictOn || strictUserStopped || session!==recogSession || restartTimer) return;
+    var now=Date.now();
+    restartTimes=restartTimes.filter(function(t){ return now-t<10000; });
+    if (restartTimes.length>=6){
+      strictOn=false; strictUserStopped=true; setStrictUI(false);
+      strictError("restart-limit",
+        "<b>語音辨識多次中斷，已經自動停止。</b>請檢查網絡同咪高峰權限，再撳「開啟嚴格認字」重試；或者用其他玩法繼續。亦可以撳下面「開始自我檢查」，複製結果畀 San 睇。");
+      return;
+    }
+    restartTimes.push(now);
+    setStrictState("已中斷，正在重新啟動…");
+    var delay=Math.min(600, 350+restartTimes.length*50);
+    restartTimer=setTimeout(function(){
+      restartTimer=null;
+      if (strictOn && !strictUserStopped && session===recogSession) startRecognition();
+    },delay);
+  }
+  function startRecognition(){
+    var session=++recogSession;
+    processedLengths={};
+    recog=new SpeechRecog();
+    recog.lang=recogLang();
+    recog.continuous=true;
+    recog.interimResults=true;
+    recog.maxAlternatives=1;
+    updateLangInUse();
+    recog.onstart=function(){
+      if (session!==recogSession) return;
+      lastRecogError="冇（成功啟動）";
+      setStrictState("正在聆聽（"+langName(recogLang())+" "+recogLang()+"）");
+    };
+    recog.onresult=function(event){
+      if (session!==recogSession) return;
+      restartTimes=[];
+      var latestText="", acceptedAll=[], sawFinal=false, i;
+      for (i=event.resultIndex;i<event.results.length;i++){
+        var result=event.results[i];
+        var transcript=(result[0]&&result[0].transcript)||"";
+        if (transcript.replace(/\s+/g,"")) latestText=transcript.trim();
+        if (result.isFinal) sawFinal=true;
+        var normalized=normalizeTranscript(transcript);
+        var prev=processedLengths[i]||0;
+        if (normalized.length>prev){
+          var chunk=normalized.slice(prev);
+          processedLengths[i]=normalized.length;
+          var accepted=matchExpectedChunk(chunk, count+acceptQueue.length);
+          if (accepted.length){
+            acceptedAll=acceptedAll.concat(accepted);
+            enqueueAccepted(accepted);
+          }
+        }
+      }
+      if (latestText) $("heardText").textContent=latestText;
+      var exp=expectedChar();
+      if (acceptedAll.length){
+        $("strictHint").textContent="聽到「"+acceptedAll.join("")+"」✓"+(exp?" 下一個字：「"+exp+"」，請繼續念":" 已經圓滿");
+      }else if (sawFinal && latestText && exp){
+        $("strictHint").textContent="未聽到「"+exp+"」，請念：南無阿彌陀佛";
+      }
+    };
+    recog.onnomatch=function(){
+      if (session!==recogSession) return;
+      var exp=expectedChar();
+      if (exp) $("strictHint").textContent="未聽到「"+exp+"」，請念：南無阿彌陀佛";
+    };
+    recog.onerror=function(event){
+      if (session!==recogSession) return;
+      var err=(event && event.error)||"unknown";
+      lastRecogError=err;
+      if (err==="not-allowed"||err==="service-not-allowed"){
+        strictOn=false; strictUserStopped=true; setStrictUI(false);
+        strictError(err,deniedGuidance("嚴格認字")+"其他玩法（聲量練習、上載錄音、手動 · 示範）仍然可以用。");
+      }else if (err==="language-not-supported"){
+        if (langIndex<langChain.length-1){
+          langIndex++;
+          updateLangInUse();
+          setStrictState("語言唔支援，改用"+langName(recogLang())+"（"+recogLang()+"）再試…");
+          $("strictStatus").className="status";
+          $("strictStatus").innerHTML="呢部裝置唔支援之前嘅認字語言，已經自動改用<b>"+langName(recogLang())+"（"+recogLang()+"）</b>再試，繼續念「南無阿彌陀佛」就可以。"+errCodeHtml(err);
+          try{ recog.abort(); }catch(e){}
+          scheduleRestart(session);
+        }else{
+          strictOn=false; strictUserStopped=true; setStrictUI(false);
+          strictError(err,"<b>呢部裝置唔支援所揀嘅認字語言（試過 "+langChain.join("、")+" 都唔得）。</b>請轉另一種語言再試，或者用 Chrome 開啟呢一頁，或者用其他玩法繼續堆佛像。");
+        }
+      }else if (err==="audio-capture"){
+        strictOn=false; strictUserStopped=true; setStrictUI(false);
+        strictError(err,"<b>搵唔到咪高峰裝置，或者咪高峰畀其他程式用緊。</b>請關閉其他用緊咪高峰嘅程式再試；你亦可以用「上載錄音」或者「手動 · 示範」繼續堆佛像。");
+      }else if (err==="network"){
+        strictError(err,"<b>語音辨識服務暫時連唔到。</b>請檢查網絡，系統會自動再試；如果一直唔得，可以轉用其他玩法，或者撳下面「開始自我檢查」複製結果畀 San 睇。");
+        /* onend restarts, guarded against loops */
+      }else if (err==="no-speech"){
+        setStrictState("未聽到聲音，重新聆聽中…");
+        var exp2=expectedChar();
+        if (exp2) $("strictHint").textContent="未聽到「"+exp2+"」，請念：南無阿彌陀佛";
+        $("strictStatus").className="status";
+        $("strictStatus").innerHTML="暫時未聽到聲音，系統會繼續聆聽，請念「南無阿彌陀佛」。"+errCodeHtml(err);
+        /* onend restarts listening */
+      }else if (err==="aborted"){
+        if (strictOn && !strictUserStopped){
+          setStrictState("已中斷，正在重新啟動…");
+          $("strictStatus").className="status";
+          $("strictStatus").innerHTML="語音辨識中斷咗，系統會自動重新啟動，請稍等再念。"+errCodeHtml(err);
+        }
+      }else{
+        strictError(err,"<b>語音辨識出錯。</b>請再撳一次「開啟嚴格認字」重試；如果一直唔得，撳下面「開始自我檢查」再「複製檢查結果」畀 San 睇，或者用其他玩法繼續。");
+      }
+    };
+    recog.onend=function(){
+      if (session!==recogSession) return;
+      if (!strictOn || strictUserStopped){ setStrictUI(false); setStrictState("已停止"); return; }
+      /* browser ended it by itself: say so, then restart with backoff */
+      scheduleRestart(session);
+    };
+    setStrictState("正在啟動（"+langName(recogLang())+" "+recogLang()+"）…");
+    try{ recog.start(); }
+    catch(e){
+      strictOn=false; strictUserStopped=true; setStrictUI(false);
+      strictError((e&&e.name)||"start-failed","<b>嚴格認字暫時開唔到。</b>請稍後再撳一次重試，或者用 Chrome 開啟呢一頁，或者用其他玩法繼續堆佛像。");
+    }
+  }
+  $("strictBtn").addEventListener("click",function(){
+    if (strictOn){
+      stopStrict("嚴格認字已經停止。想繼續念，撳上面個掣再開啟就可以；進度已經記低。");
+      return;
+    }
+    if (!SpeechRecog){ strictUnavailable(); return; }
+    if (micOn) stopMic();
+    stopMicTest();
+    var audioEl0=$("audioEl"); if (!audioEl0.paused) audioEl0.pause();
+    strictOn=true; strictUserStopped=false; restartTimes=[];
+    resetLangChain();
+    setStrictUI(true);
+    $("strictStatus").className="status";
+    $("strictStatus").innerHTML="<b>正在啟動語音辨識…</b>如果瀏覽器問准唔准用咪高峰，請揀「容許」。啟動後開始念「南無阿彌陀佛」，念啱邊個字，邊個字就會跌落嚟；講其他說話唔會加字。";
+    $("heardText").textContent="（等待啟動…）";
+    var exp=expectedChar();
+    $("strictHint").textContent=exp?("下一個字：「"+exp+"」，請念：南無阿彌陀佛"):"已經圓滿";
+    startRecognition();
+  });
+  $("langSelect").addEventListener("change",function(){
+    resetLangChain();
+    if (strictOn){
+      recogSession++;
+      if (restartTimer){ clearTimeout(restartTimer); restartTimer=null; }
+      if (recog){ try{recog.abort();}catch(e){} }
+      restartTimes=[];
+      $("strictStatus").className="status";
+      $("strictStatus").innerHTML="<b>已經轉換認字語言做"+langName(recogLang())+"（"+recogLang()+"），正在重新啟動…</b>請念「南無阿彌陀佛」。";
+      startRecognition();
+    }else{
+      $("strictStatus").className="status";
+      $("strictStatus").innerHTML="認字語言已經轉做<b>"+langName(recogLang())+"（"+recogLang()+"）</b>，撳「開啟嚴格認字」就會用呢種語言。";
+    }
+  });
+  if (!SpeechRecog) strictUnavailable();
+
+  /* ---------- modes / tabs ---------- */
+  var mode="strict";
+  var tabBtns=document.querySelectorAll(".tabs button");
+  tabBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      mode=btn.getAttribute("data-mode");
+      tabBtns.forEach(function(b){ b.setAttribute("aria-selected", b===btn?"true":"false"); });
+      ["strict","mic","upload","manual"].forEach(function(m){
+        $("panel-"+m).className="panel"+(m===mode?" active":"");
+      });
+      $("sensRow").style.display = (mode==="mic"||mode==="upload") ? "" : "none";
+      if (mode!=="mic" && micOn){
+        stopMic();
+        $("micStatus").textContent="已經轉去其他玩法，聲量練習自動停止。想再用，返嚟呢度撳「開啟咪高峰（聲量練習）」就可以。";
+      }
+      if (mode!=="strict" && strictOn){
+        stopStrict("已經轉去其他玩法，嚴格認字自動停止。想再念佛認字，返嚟呢度撳「開啟嚴格認字」就可以。");
+      }
+    });
+  });
+
+  /* ---------- onset detection (shared by mic + recording) ---------- */
+  var audioCtx=null, analyser=null, micStream=null, micSource=null, mediaSource=null;
+  var detectTimer=null, detectKind=null; /* "mic" | "file" */
+  var envelope=0, noiseFloor=0.008, armed=true, lastTrigger=0, minSinceTrigger=1;
+  var COOLDOWN=290;
+  function sensitivity(){ return parseInt($("sensitivity").value,10)||5; }
+  function minThreshold(){ return 0.115 - sensitivity()*0.0095; } /* sens 1->.105, 10->.02 */
+  function threshold(){ return Math.max(minThreshold(), noiseFloor*2.6+0.012); }
+  function ensureCtx(){
+    if (!audioCtx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if (!AC) return false;
+      audioCtx=new AC();
+      analyser=audioCtx.createAnalyser();
+      analyser.fftSize=2048;
+      analyser.smoothingTimeConstant=0.35;
+    }
+    if (audioCtx.state==="suspended") audioCtx.resume();
+    return true;
+  }
+  function startDetect(kind){
+    detectKind=kind;
+    envelope=0; armed=true; minSinceTrigger=1; lastTrigger=0;
+    if (detectTimer) clearInterval(detectTimer);
+    var buf=new Float32Array(analyser.fftSize);
+    detectTimer=setInterval(function(){
+      if (!analyser) return;
+      analyser.getFloatTimeDomainData(buf);
+      var sum=0,i;
+      for (i=0;i<buf.length;i+=2) sum+=buf[i]*buf[i];
+      var rms=Math.sqrt(sum/(buf.length/2));
+      envelope = rms>envelope ? rms : envelope*0.72+rms*0.28;
+      var thr=threshold(), now=performance.now();
+      if (envelope<thr) noiseFloor=noiseFloor*0.985+envelope*0.015;
+      if (envelope<thr*0.72) armed=true;
+      if (envelope<minSinceTrigger) minSinceTrigger=envelope;
+      var risingAgain = envelope>minSinceTrigger*1.6+0.008;
+      if (envelope>thr && now-lastTrigger>=COOLDOWN && (armed||risingAgain)){
+        lastTrigger=now; armed=false; minSinceTrigger=envelope;
+        addChar();
+        if (detectKind==="mic") $("micState").textContent="有聲音，出一個字 ✓";
+      }
+      if (detectKind==="mic"){
+        $("micMeter").style.width=Math.min(100,envelope*420)+"%";
+        $("micThr").style.left=Math.min(100,thr*420)+"%";
+      }
+    },30);
+  }
+  function stopDetect(){
+    if (detectTimer) clearInterval(detectTimer);
+    detectTimer=null; detectKind=null;
+  }
+
+  /* ---------- microphone ---------- */
+  var micOn=false;
+  function setMicUI(on){
+    micOn=on;
+    $("micBtn").textContent=on?"停止聲量練習":"開啟咪高峰（聲量練習）";
+    $("micBtn").className="big-btn "+(on?"sage":"blue");
+    $("micMeterWrap").hidden=!on;
+    if (on) $("micState").textContent="聆聽中";
+  }
+  function stopMic(){
+    if (micStream){ micStream.getTracks().forEach(function(t){t.stop();}); micStream=null; }
+    if (micSource){ try{micSource.disconnect();}catch(e){} micSource=null; }
+    if (detectKind==="mic") stopDetect();
+    setMicUI(false);
+  }
+  $("micBtn").addEventListener("click",function(){
+    if (micOn){
+      stopMic();
+      $("micStatus").textContent="聲量練習已經停止。想繼續，撳上面個掣再開啟就可以；進度已經記低。";
+      return;
+    }
+    if (strictOn) stopStrict();
+    stopMicTest();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !ensureCtx()){
+      $("micStatus").className="status err";
+      $("micStatus").innerHTML="<b>呢部裝置／瀏覽器暫時用唔到咪高峰。</b>請用 Chrome 開啟呢一頁再試；唔緊要，你仍然可以用「上載錄音」或者「手動 · 示範」完整堆好成尊佛像。"+errCodeHtml(!window.isSecureContext?"not-secure-context":"getUserMedia not supported");
+      return;
+    }
+    $("micStatus").className="status";
+    $("micStatus").textContent="正在開啟咪高峰，請容許使用…";
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+    .then(function(stream){
+      var audioEl=$("audioEl"); if (!audioEl.paused) audioEl.pause();
+      micStream=stream; lastMicError="冇（成功開啟）";
+      micSource=audioCtx.createMediaStreamSource(stream);
+      micSource.connect(analyser);
+      setMicUI(true);
+      $("micStatus").innerHTML="<b>聲量練習聆聽中（任何聲音都會出字，唔係認字）。</b>每發出一個聲，就會有一個字跌落嚟。想停，撳「停止聲量練習」。";
+      startDetect("mic");
+    })
+    .catch(function(err){
+      setMicUI(false);
+      $("micStatus").className="status err";
+      var code=(err&&err.name)||"unknown";
+      lastMicError=code;
+      if (err && (err.name==="NotAllowedError"||err.name==="SecurityError")){
+        $("micStatus").innerHTML=deniedGuidance("聲量練習")+"就算唔開咪，你都可以用「上載錄音」或者「手動 · 示範」完整堆好成尊佛像。"+errCodeHtml(code);
+      }else if (err && err.name==="NotFoundError"){
+        $("micStatus").innerHTML="<b>搵唔到咪高峰裝置。</b>你可以用「上載錄音」或者「手動 · 示範」繼續堆佛像。"+errCodeHtml(code);
+      }else if (err && err.name==="NotReadableError"){
+        $("micStatus").innerHTML="<b>咪高峰畀其他程式用緊。</b>請關閉其他用緊咪高峰嘅程式，再撳一次上面個掣。"+errCodeHtml(code);
+      }else{
+        $("micStatus").innerHTML="<b>咪高峰暫時開唔到。</b>請稍後再試，或者撳下面「開始自我檢查」複製結果畀 San 睇，或者用「上載錄音」／「手動 · 示範」繼續，一樣可以完成成尊佛像。"+errCodeHtml(code);
+      }
+    });
+  });
+
+  /* ---------- recording upload ---------- */
+  var audioEl=$("audioEl"), objectUrl=null;
+  $("audioFile").addEventListener("change",function(e){
+    var file=e.target.files && e.target.files[0];
+    if (!file) return;
+    if (file.type && file.type.indexOf("audio")!==0 && !/\.(mp3|m4a|wav|ogg|aac|flac|webm)$/i.test(file.name)){
+      $("uploadStatus").className="status err";
+      $("uploadStatus").innerHTML="<b>呢個檔案好似唔係錄音檔案。</b>請揀一段念佛錄音（MP3、M4A、WAV 等）。";
+      return;
+    }
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl=URL.createObjectURL(file);
+    audioEl.src=objectUrl;
+    audioEl.hidden=false;
+    $("fileName").textContent="已揀錄音："+file.name+"（只會喺呢部裝置播放，唔會上傳）";
+    $("uploadStatus").className="status";
+    $("uploadStatus").innerHTML="撳下面播放掣，錄音入面每有一個聲音，佛像就會多一個字跌落嚟（聲量模式，唔係認字）。";
+  });
+  audioEl.addEventListener("error",function(){
+    if (!audioEl.src) return;
+    $("uploadStatus").className="status err";
+    var mc=(audioEl.error&&audioEl.error.code)?("media-error-"+audioEl.error.code):"media-error";
+    $("uploadStatus").innerHTML="<b>呢段錄音播唔到，可能格式唔支援。</b>請試下另一段錄音（MP3 或 M4A 通常冇問題），或者用咪高峰／手動模式。"+errCodeHtml(mc);
+  });
+  audioEl.addEventListener("play",function(){
+    if (!ensureCtx()){
+      $("uploadStatus").className="status err";
+      $("uploadStatus").textContent="呢部裝置暫時分析唔到錄音聲量，你可以用咪高峰或者手動模式堆字。";
+      return;
+    }
+    if (micOn) stopMic();
+    if (strictOn) stopStrict();
+    if (!mediaSource){
+      mediaSource=audioCtx.createMediaElementSource(audioEl);
+      mediaSource.connect(analyser);
+      analyser.connect(audioCtx.destination);
+    }
+    $("uploadStatus").className="status";
+    $("uploadStatus").innerHTML="<b>播放中，同步堆字（聲量模式，任何聲音都會出字）。</b>如果漏計或者計多咗，可以調校下面嘅「聲音靈敏度」。";
+    startDetect("file");
+  });
+  function audioStopped(msg){
+    if (detectKind==="file") stopDetect();
+    if (msg){ $("uploadStatus").className="status"; $("uploadStatus").innerHTML=msg; }
+  }
+  audioEl.addEventListener("pause",function(){ audioStopped("錄音已暫停，進度已經記低。再撳播放就可以繼續堆。"); });
+  audioEl.addEventListener("ended",function(){ audioStopped("錄音播完啦。可以再播一次繼續堆，或者轉用其他方式。"); });
+
+  /* ---------- manual + demo ---------- */
+  $("tapBtn").addEventListener("click",function(){ addChar(); });
+  document.addEventListener("keydown",function(e){
+    if (e.code!=="Space" && e.key!==" ") return;
+    var t=e.target;
+    if (t && t.closest && t.closest("button,input,select,textarea,a,label")) return;
+    e.preventDefault();
+    addChar();
+  });
+  var demoTimer=null;
+  function demoInterval(){ return 1000/(parseInt($("demoSpeed").value,10)||2); }
+  function stopDemo(){
+    if (demoTimer){ clearInterval(demoTimer); demoTimer=null; }
+    var b=$("demoBtn");
+    b.textContent="開始自動示範"; b.setAttribute("aria-pressed","false"); b.className="big-btn sage";
+  }
+  $("demoBtn").addEventListener("click",function(){
+    if (demoTimer){ stopDemo(); return; }
+    if (count>=TOTAL) return;
+    this.textContent="停止示範"; this.setAttribute("aria-pressed","true"); this.className="big-btn";
+    demoTimer=setInterval(function(){
+      if (!addChar()) stopDemo();
+    },demoInterval());
+  });
+  $("demoSpeed").addEventListener("input",function(){
+    $("demoSpeedOut").textContent="每秒 "+this.value+" 字";
+    if (demoTimer){
+      clearInterval(demoTimer);
+      demoTimer=setInterval(function(){ if(!addChar()) stopDemo(); },demoInterval());
+    }
+  });
+  $("sensitivity").addEventListener("input",function(){
+    var v=parseInt(this.value,10);
+    $("sensOut").textContent = v<=3?"低":(v<=7?"中":"高");
+  });
+
+  /* ---------- reset / new round ---------- */
+  function resetProgress(){
+    generation++;
+    seed=((Date.now()&0xffffffff) ^ Math.floor(Math.random()*0xffffffff))>>>0;
+    if (!seed) seed=DEFAULT_SEED;
+    cells=buildCells(seed);
+    count=0; openAmount=0; completedCounted=false;
+    landedFlags=landedFlags.map(function(){return false;});
+    clearAcceptQueue();
+    stopDemo();
+    document.querySelectorAll(".fall-char,.spark,.petal-fall").forEach(function(el){el.remove();});
+    activeFalls={}; falling=0;
+    save(); refresh();
+  }
+  $("resetBtn").addEventListener("click",function(){ $("confirmBox").className="confirm-box show"; });
+  $("resetNo").addEventListener("click",function(){ $("confirmBox").className="confirm-box"; });
+  $("resetYes").addEventListener("click",function(){
+    $("confirmBox").className="confirm-box";
+    resetProgress();
+  });
+  $("newRoundBtn").addEventListener("click",function(){
+    resetProgress();
+    window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+  });
+
+  /* ---------- download PNG ---------- */
+  function downloadPNG(){
+    var W=1080,H=1440;
+    var off=document.createElement("canvas"); off.width=W; off.height=H;
+    var c=off.getContext("2d");
+    var dark=window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var bg=c.createLinearGradient(0,0,0,H);
+    if (dark){ bg.addColorStop(0,"#322d40"); bg.addColorStop(1,"#211e28"); }
+    else{ bg.addColorStop(0,"#fdf8ec"); bg.addColorStop(1,"#f1e7d2"); }
+    c.fillStyle=bg; c.fillRect(0,0,W,H);
+    c.textAlign="center";
+    c.fillStyle=dark?"#efe7d8":"#4a4238";
+    c.font="900 64px 'Noto Serif TC',serif";
+    c.fillText("一 字 一 佛",W/2,104);
+    c.font="500 30px 'Noto Sans TC',sans-serif";
+    c.fillStyle=dark?"#bdb2a0":"#7d7263";
+    c.fillText("南無阿彌陀佛",W/2,156);
+    c.save();
+    var scale=1.32;
+    c.translate((W-LW*scale)/2,178);
+    c.scale(scale,scale);
+    drawStatue(c,count,count>=TOTAL?1:openAmount,count>=TOTAL?0.85:count/TOTAL*0.7);
+    c.restore();
+    c.fillStyle=dark?"#bdb2a0":"#7d7263";
+    c.font="500 30px 'Noto Sans TC',sans-serif";
+    var line = count>=TOTAL
+      ? "108 句 · 648 字 · 圓滿完成"
+      : "已堆 "+count+" 字 · "+Math.floor(count/6)+" 句（共 108 句）";
+    c.fillText(line,W/2,H-56);
+    var done=function(blob){
+      if (!blob) return;
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url;
+      a.download=count>=TOTAL?"一字一佛-圓滿完成.png":"一字一佛-進度"+count+"字.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},4000);
+    };
+    if (off.toBlob) off.toBlob(done,"image/png");
+    else{
+      var a=document.createElement("a");
+      a.href=off.toDataURL("image/png"); a.download="一字一佛.png";
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+  }
+  $("downloadBtn").addEventListener("click",downloadPNG);
+  $("downloadBtn2").addEventListener("click",downloadPNG);
+
+  /* ---------- in-app browser notice ---------- */
+  (function(){
+    var ua=navigator.userAgent||"";
+    var app=null;
+    if (/MicroMessenger/i.test(ua)) app="微信（WeChat）";
+    else if (/FBAN|FBAV|FB_IAB/i.test(ua)) app="Facebook";
+    else if (/Instagram/i.test(ua)) app="Instagram";
+    else if (/\bLine\//i.test(ua)) app="LINE";
+    if (app){
+      var n=$("inappNotice");
+      n.className="inapp-notice show";
+      n.innerHTML="<b>你而家喺"+app+"入面開啟呢一頁。</b>"+app+"內置瀏覽器好多時唔畀用咪高峰同語音辨識，就算開咗權限都可能玩唔到。請複製連結，改用 <b>Chrome</b> 開啟，咪高峰同嚴格認字先至最穩定。手動、上載錄音同示範喺呢度照玩到。";
+    }
+  })();
+
+  /* ---------- self-check + mic volume test ---------- */
+  var lastCheckText="";
+  function uaSummary(){
+    var ua=navigator.userAgent||"";
+    var browser=/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":
+      /MicroMessenger/i.test(ua)?"微信內置瀏覽器":
+      /FBAN|FBAV/i.test(ua)?"Facebook 內置瀏覽器":
+      /Instagram/i.test(ua)?"Instagram 內置瀏覽器":
+      /\bLine\//i.test(ua)?"LINE 內置瀏覽器":
+      /CriOS/i.test(ua)?"Chrome（iOS）":/Chrome\//.test(ua)?"Chrome":
+      /Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"其他瀏覽器";
+    var os=/Android/i.test(ua)?"Android":/iPhone|iPad|iPod/i.test(ua)?"iOS":
+      /Windows/i.test(ua)?"Windows":/Mac OS/i.test(ua)?"macOS":"其他系統";
+    return browser+" / "+os;
+  }
+  function runSelfCheck(cb){
+    var lines=[];
+    lines.push("一字一佛自我檢查（版本：自然堆疊版 · 瀏覽器加強版）");
+    lines.push("瀏覽器："+uaSummary());
+    lines.push("是否安全連線（isSecureContext）："+(window.isSecureContext?"是":"否 — 咪高峰同語音辨識通常要用 https 安全連線"));
+    lines.push("是否支援語音辨識（SpeechRecognition）："+(SpeechRecog?"是":"否 — 請用 Chrome 開啟呢一頁"));
+    lines.push("是否支援咪高峰（getUserMedia）："+((navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?"是":"否"));
+    lines.push("係咪畀其他頁面嵌入（iframe）："+(isEmbedded()?"是（window.self !== window.top）":"否"));
+    var pol=micPolicyAllowed();
+    lines.push("外層頁面有冇放行咪高峰（Permissions-Policy microphone）："+
+      (pol===true?"有放行":pol===false?"冇放行 — 外層嵌入頁面擋住咗咪高峰，瀏覽器權限解決唔到":"呢個瀏覽器查唔到（unknown）"));
+    lines.push("咪高峰（getUserMedia）最近錯誤："+lastMicError);
+    lines.push("語音辨識（SpeechRecognition）最近錯誤："+lastRecogError);
+    lines.push("目前認字語言："+langName(recogLang())+"（"+recogLang()+"）");
+    lines.push("嚴格認字狀態："+($("strictState")?$("strictState").textContent.replace("嚴格認字狀態：",""):"未開始"));
+    lines.push("最後聽到："+($("heardText").textContent||"（未有）"));
+    function show(perm){
+      lines.push("咪高峰權限狀態："+perm);
+      lines.push("User-Agent："+(navigator.userAgent||""));
+      lastCheckText=lines.join("\n");
+      var box=$("checkResults");
+      box.textContent=lastCheckText;
+      box.className="check-results show";
+      if (cb) cb(lastCheckText);
+    }
+    if (navigator.permissions && navigator.permissions.query){
+      navigator.permissions.query({name:"microphone"}).then(function(st){
+        var map={granted:"已容許（granted）",denied:"已拒絕（denied）— 請喺瀏覽器權限設定改返容許",prompt:"未決定（prompt）— 撳開啟掣時會問"};
+        show(map[st.state]||st.state);
+      }).catch(function(e){ show("查唔到（"+((e&&e.name)||"unknown")+"）"); });
+    }else{
+      show("呢個瀏覽器查唔到（unknown）");
+    }
+  }
+  $("selfCheckBtn").addEventListener("click",runSelfCheck);
+  $("copyCheckBtn").addEventListener("click",function(){
+    var btn=this;
+    if (!lastCheckText){ runSelfCheck(function(){ copyCheck(btn); }); return; }
+    copyCheck(btn);
+  });
+  function copyCheck(btn){
+    function done(ok){
+      btn.textContent=ok?"已複製，貼畀 San 就得":"複製唔到，請長按上面結果手動複製";
+      setTimeout(function(){ btn.textContent="複製檢查結果"; },3500);
+    }
+    function fallback(){
+      try{
+        var ta=document.createElement("textarea");
+        ta.value=lastCheckText; ta.style.position="fixed"; ta.style.opacity="0";
+        document.body.appendChild(ta); ta.select();
+        var ok=document.execCommand("copy"); ta.remove(); done(ok);
+      }catch(e){ done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastCheckText).then(function(){done(true);}).catch(fallback);
+    }else fallback();
+  }
+
+  var micTestStream=null, micTestTimer=null, micTestAnalyser=null, micTestSource=null;
+  function stopMicTest(){
+    if (micTestTimer){ clearInterval(micTestTimer); micTestTimer=null; }
+    if (micTestStream){ micTestStream.getTracks().forEach(function(t){t.stop();}); micTestStream=null; }
+    if (micTestSource){ try{micTestSource.disconnect();}catch(e){} micTestSource=null; }
+    var b=$("micTestBtn"); if (b) b.textContent="咪高峰聲量測試（唔認字）";
+    var w=$("micTestWrap"); if (w) w.hidden=true;
+  }
+  $("micTestBtn").addEventListener("click",function(){
+    if (micTestStream){
+      stopMicTest();
+      $("micTestStatus").textContent="聲量測試已經停止。";
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !ensureCtx()){
+      $("micTestStatus").className="status err";
+      $("micTestStatus").innerHTML="<b>呢個瀏覽器用唔到咪高峰。</b>請用 Chrome 開啟呢一頁再試。"+errCodeHtml(!window.isSecureContext?"not-secure-context":"getUserMedia not supported");
+      return;
+    }
+    if (micOn) stopMic();
+    if (strictOn) stopStrict();
+    $("micTestStatus").className="status";
+    $("micTestStatus").textContent="正在開啟咪高峰做聲量測試，請容許使用…";
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      micTestStream=stream; lastMicError="冇（成功開啟）";
+      micTestAnalyser=audioCtx.createAnalyser();
+      micTestAnalyser.fftSize=2048;
+      micTestSource=audioCtx.createMediaStreamSource(stream);
+      micTestSource.connect(micTestAnalyser);
+      $("micTestWrap").hidden=false;
+      $("micTestBtn").textContent="停止聲量測試";
+      $("micTestStatus").innerHTML="<b>對住咪講嘢，睇下上面條聲量有冇郁。</b>有郁即係咪高峰冇問題，問題可能喺語音辨識服務；完全唔郁就係咪高峰／權限問題。";
+      var buf=new Float32Array(micTestAnalyser.fftSize), env=0;
+      micTestTimer=setInterval(function(){
+        micTestAnalyser.getFloatTimeDomainData(buf);
+        var sum=0,i;
+        for (i=0;i<buf.length;i+=2) sum+=buf[i]*buf[i];
+        var rms=Math.sqrt(sum/(buf.length/2));
+        env=rms>env?rms:env*0.7+rms*0.3;
+        $("micTestMeter").style.width=Math.min(100,env*420)+"%";
+        $("micTestState").textContent=env>0.02?"聽到聲音 ✓":"聆聽中（未聽到聲音）";
+      },40);
+    }).catch(function(err){
+      var code=(err&&err.name)||"unknown";
+      lastMicError=code;
+      $("micTestStatus").className="status err";
+      $("micTestStatus").innerHTML="<b>咪高峰開唔到，聲量測試做唔到。</b>"+deniedGuidance("咪高峰")+errCodeHtml(code);
+    });
+  });
+
+  if (embeddingBlocksMic()) showEmbedNotice();
+
+  /* ---------- init ---------- */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  refresh();
+  if (count>=TOTAL) startCompleteAnim();
+})();
+</script>
+</body>
+</html>
