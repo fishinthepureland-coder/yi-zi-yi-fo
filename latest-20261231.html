@@ -227,19 +227,19 @@
 <div class="wrap">
   <header>
     <h1>一字一佛</h1>
-    <p>南無阿彌陀佛 · 一字一字自由落體，跌落佛像身上自然堆成一尊阿彌陀佛</p>
-    <span class="version-label">版本：自然堆疊版 · 2026-12-31 更新</span>
+    <p>南無阿彌陀佛 · 每個字逐一自由落下，落在佛像身上，自然堆疊成一尊阿彌陀佛</p>
+    <span class="version-label">版本：自然堆疊版 · 書面語版 · 2026-12-31 更新</span>
   </header>
   <div class="inapp-notice" id="inappNotice" role="alert"></div>
   <div class="inapp-notice" id="embedNotice" role="alert">
-    <span id="embedNoticeText"><b>呢一頁而家畀外層頁面嵌入住，咪高峰可能畀外層頁面擋住咗。</b>如果係咁，就算喺瀏覽器開咗咪高峰權限都用唔到。請複製呢一頁嘅連結，貼去 Chrome 直接開啟（唔好喺其他 App 入面開），跳出嵌入再玩。</span>
+    <span id="embedNoticeText"><b>本頁目前被外層頁面嵌入，麥克風可能被外層頁面阻擋。</b>即使已在瀏覽器開啟麥克風權限，也可能無法使用。請複製本頁連結，貼到 Chrome 直接開啟（請勿在其他應用程式內開啟），離開嵌入環境後再使用。</span>
   </div>
 
   <div class="layout">
     <section>
       <div class="card stage-card">
         <div class="stage" id="stage">
-          <canvas id="cv" width="1280" height="1760" aria-label="由「南無阿彌陀佛」六個字自由落體跌落、自然堆疊成的阿彌陀佛佛像"></canvas>
+          <canvas id="cv" width="1280" height="1760" aria-label="由「南無阿彌陀佛」六個字自由落下、自然堆疊而成的阿彌陀佛佛像"></canvas>
         </div>
         <div class="next-row">
           <span class="next-label" id="nextLabel">下一個字</span>
@@ -257,7 +257,7 @@
         <div class="stat"><div class="num" id="stPct">0%</div><div class="lbl">完成進度</div></div>
       </div>
       <div class="progress" role="progressbar" aria-label="佛像完成進度" aria-valuemin="0" aria-valuemax="648" aria-valuenow="0" id="progressBar"><i id="progressFill"></i></div>
-      <p class="rounds-line">已圓滿完成 <b id="stRounds">0</b> 尊佛像 · 進度會自動記喺呢部裝置，離開再返嚟可以繼續</p>
+      <p class="rounds-line">已圓滿完成 <b id="stRounds">0</b> 尊佛像 · 進度會自動儲存在本裝置，離開後回來可以繼續</p>
 
       <div class="card complete" id="completeBox">
         <h2>圓滿完成</h2>
@@ -271,8 +271,8 @@
 
     <section>
       <div class="card controls">
-        <h2>點樣堆字？</h2>
-        <p class="sub">揀一種方式，每念啱一個字／每撳一下，就有一個字由上面自由落體跌落佛像身上，彈一彈、碌一碌，自然堆疊上去——唔係整齊排版，每個字角度大小都唔同。由蓮花座開始慢慢堆成佛像。第一關：108 句，共 648 個字。</p>
+        <h2>如何堆字？</h2>
+        <p class="sub">請選擇一種方式。每正確念出一個字，或每按下一次，便有一個字從上方自由落下，落在佛像身上，輕輕彈跳和滾動，自然堆疊上去，並非整齊排版；每個字的角度和大小各有不同。佛像會由蓮花座開始，逐步堆疊成形。第一關：108 句，共 648 個字。</p>
 
         <div class="tabs" role="tablist" aria-label="堆字方式">
           <button type="button" role="tab" id="tab-strict" aria-selected="true" aria-controls="panel-strict" data-mode="strict">
@@ -295,7 +295,7 @@
 
         <!-- strict speech recognition -->
         <div class="panel active" id="panel-strict" role="tabpanel" aria-labelledby="tab-strict">
-          <span class="demo-note">嚴格認字 — 念啱「南無阿彌陀佛」先出字，講其他嘢唔會加字</span>
+          <span class="demo-note">嚴格認字 — 正確念出「南無阿彌陀佛」才會出現文字，說其他內容不會加字</span>
           <div class="lang-row">
             <label for="langSelect">認字語言</label>
             <select id="langSelect" aria-label="認字語言">
@@ -305,85 +305,85 @@
           </div>
           <button class="big-btn blue" id="strictBtn" type="button">開啟嚴格認字，開始念佛</button>
           <p class="state-line" id="strictState">嚴格認字狀態：未開始</p>
-          <p class="status" id="langInUse">目前認字語言：廣東話（yue-Hant-HK），唔支援時會自動試 zh-HK，再試 zh-TW。</p>
-          <p class="status" id="strictStatus">撳上面個掣，容許使用咪高峰之後，就可以開始念「南無阿彌陀佛」。系統會按次序認字：下一個字要念啱，先會有字跌落嚟堆成佛像；講其他說話唔會加字。</p>
+          <p class="status" id="langInUse">目前認字語言：廣東話（yue-Hant-HK）；如不支援，會自動改用 zh-HK，再改用 zh-TW。</p>
+          <p class="status" id="strictStatus">請按下上方按鈕，並允許使用麥克風，然後開始念「南無阿彌陀佛」。系統會按次序認字：必須正確念出下一個字，才會有字落下並堆疊成佛像；說其他內容不會加字。</p>
           <div class="heard-box" aria-live="polite">
             <span class="heard-lbl">聽到：</span><span id="heardText">（未開始）</span>
             <span class="hint" id="strictHint">請念：南無阿彌陀佛</span>
           </div>
-          <p class="privacy"><b>私隱說明：</b>嚴格認字用嘅係你部裝置／瀏覽器提供嘅語音辨識服務，視乎瀏覽器，聲音可能會傳去該服務處理，唔保證只喺裝置入面完成。呢個空間本身<b>唔會儲存你嘅錄音或者辨識文字</b>。如果想完全唔經辨識服務，可以用「聲量練習」（只睇聲量、唔認字）。</p>
+          <p class="privacy"><b>隱私說明：</b>嚴格認字使用本裝置或瀏覽器提供的語音辨識服務。視乎瀏覽器而定，聲音可能會傳送至該服務處理，未必只在本裝置內完成。本頁本身<b>不會儲存您的錄音或辨識文字</b>。如希望完全不經辨識服務，可以使用「聲量練習」（只偵測聲量，不辨識文字）。</p>
         </div>
 
         <!-- volume-only microphone practice -->
         <div class="panel" id="panel-mic" role="tabpanel" aria-labelledby="tab-mic">
-          <span class="demo-note">聲量練習（任何聲音都會出字）— 唔係認字</span>
-          <button class="big-btn blue" id="micBtn" type="button">開啟咪高峰（聲量練習）</button>
-          <p class="status" id="micStatus">呢個模式只係睇聲量大小，<b>任何聲音都會出字</b>，唔會分辨你講咩。撳上面個掣，容許使用咪高峰之後，每發出一個聲，就會有一個字跌落嚟，按「南、無、阿、彌、陀、佛」次序堆成佛像。想真係認字，請用「嚴格認字」。</p>
+          <span class="demo-note">聲量練習（任何聲音都會出現文字）— 並非認字</span>
+          <button class="big-btn blue" id="micBtn" type="button">開啟麥克風（聲量練習）</button>
+          <p class="status" id="micStatus">本模式只偵測聲量大小，<b>任何聲音都會出現文字</b>，不會分辨說話內容。請按下上方按鈕，並允許使用麥克風；其後每發出一個聲音，便有一個字落下，按「南、無、阿、彌、陀、佛」的次序堆疊成佛像。如需真正辨識文字，請使用「嚴格認字」。</p>
           <div class="meter-wrap" id="micMeterWrap" hidden>
-            <div class="meter-label"><span>而家嘅聲量</span><span id="micState">聆聽中</span></div>
+            <div class="meter-label"><span>目前聲量</span><span id="micState">聆聽中</span></div>
             <div class="meter"><i id="micMeter"></i><span class="thr" id="micThr"></span></div>
           </div>
-          <p class="privacy"><b>私隱安心：</b>聲量練習只會喺你呢部裝置即時分析聲量大小。<b>唔會錄音、唔會儲存、唔會上傳</b>，亦唔會辨識你講嘅內容。</p>
-          <p class="status">如果手機 App 或瀏覽器唔畀用咪高峰，唔緊要——用「上載錄音」或者「手動 · 示範」，一樣可以完整堆好成尊佛像。</p>
+          <p class="privacy"><b>隱私說明：</b>聲量練習只會在本裝置即時分析聲量大小，<b>不會錄音、不會儲存、不會上傳</b>，也不會辨識說話內容。</p>
+          <p class="status">如果手機應用程式或瀏覽器不允許使用麥克風，也沒有關係；使用「上載錄音」或「手動 · 示範」，同樣可以完整堆疊整尊佛像。</p>
         </div>
 
         <!-- upload -->
         <div class="panel" id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
-          <span class="demo-note">上載錄音（聲量模式）— 錄音入面任何聲音都會出字，唔係認字</span>
+          <span class="demo-note">上載錄音（聲量模式）— 錄音中的任何聲音都會出現文字，並非認字</span>
           <label class="file-label" for="audioFile">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-            揀一段念佛錄音
+            選擇一段念佛錄音
           </label>
-          <input class="sr-only" type="file" id="audioFile" accept="audio/*" aria-label="揀一段念佛錄音檔案" />
-          <p class="file-name" id="fileName">未揀檔案。可以揀手機入面一段念「南無阿彌陀佛」嘅錄音（MP3、M4A、WAV 等）。</p>
+          <input class="sr-only" type="file" id="audioFile" accept="audio/*" aria-label="選擇一段念佛錄音檔案" />
+          <p class="file-name" id="fileName">尚未選擇檔案。可以選擇手機中一段念「南無阿彌陀佛」的錄音（MP3、M4A、WAV 等）。</p>
           <audio id="audioEl" controls preload="metadata" hidden></audio>
-          <p class="status" id="uploadStatus">揀好錄音之後撳播放，錄音入面每有一個聲音，佛像上面就會多一個字跌落嚟，同步堆上去。呢個模式只睇聲量，唔會分辨錄音講咩字。</p>
-          <p class="privacy"><b>私隱安心：</b>錄音檔案只會喺你呢部裝置播放同分析聲量，<b>唔會上傳</b>去任何地方。</p>
+          <p class="status" id="uploadStatus">選好錄音後請按下播放。錄音中每出現一個聲音，便有一個字落到佛像上，同步堆疊。本模式只偵測聲量，不會分辨錄音中的文字。</p>
+          <p class="privacy"><b>隱私說明：</b>錄音檔案只會在本裝置播放並分析聲量，<b>不會上傳</b>至任何地方。</p>
         </div>
 
         <!-- manual / demo -->
         <div class="panel" id="panel-manual" role="tabpanel" aria-labelledby="tab-manual">
-          <span class="demo-note">手動 · 示範 — 撳掣或者自動出字，唔使開咪</span>
+          <span class="demo-note">手動 · 示範 — 按下按鈕或自動出現文字，無需開啟麥克風</span>
           <div class="center">
-            <button class="tap-btn" id="tapBtn" type="button" aria-label="撳一下，加一個字">
+            <button class="tap-btn" id="tapBtn" type="button" aria-label="按下一次，增加一個字">
               <span class="tap-char" id="tapChar">南</span>
-              <span class="tap-hint">撳一下 · 加一字</span>
+              <span class="tap-hint">按下一次 · 增加一字</span>
             </button>
-            <p class="status">每撳一下加一個字；用電腦可以撳空白鍵（Space）。</p>
+            <p class="status">每按下一次便增加一個字；使用電腦時可以按空白鍵（Space）。</p>
           </div>
           <hr style="border:none;border-top:1px solid var(--line);margin:18px 0" />
-          <span class="demo-note">示範模式 — 自動出字，唔係念佛錄音</span>
+          <span class="demo-note">示範模式 — 自動出現文字，並非念佛錄音</span>
           <button class="big-btn sage" id="demoBtn" type="button" aria-pressed="false">開始自動示範</button>
           <div class="slider-row">
             <label for="demoSpeed">示範速度 <output id="demoSpeedOut">每秒 2 字</output></label>
             <input type="range" id="demoSpeed" min="1" max="12" step="1" value="2" />
             <div class="slider-ends"><span>慢</span><span>快</span></div>
           </div>
-          <p class="status">示範模式會靜靜雞自動加字，畀你預先睇下佛像點樣逐字成形；唔會發出任何念佛聲音。</p>
+          <p class="status">示範模式會自動逐一加字，讓您預先觀看佛像如何逐字成形；不會發出任何念佛聲音。</p>
         </div>
 
         <div class="slider-row" id="sensRow" style="display:none">
           <label for="sensitivity">聲音靈敏度 <output id="sensOut">中</output></label>
           <input type="range" id="sensitivity" min="1" max="10" step="1" value="5" />
-          <div class="slider-ends"><span>低（要大聲啲先計）</span><span>高（細聲都計）</span></div>
-          <p class="status" style="margin-top:6px">如果漏計字，調高靈敏度；如果雜音都計埋，調低靈敏度。只適用於聲量練習同上載錄音兩個聲量模式。</p>
+          <div class="slider-ends"><span>低（需要較大聲才計算）</span><span>高（小聲也計算）</span></div>
+          <p class="status" style="margin-top:6px">如果漏計字數，請調高靈敏度；如果雜音也被計算，請調低靈敏度。本設定只適用於聲量練習和上載錄音兩個聲量模式。</p>
         </div>
       </div>
 
       <div class="card how">
-        <h3>玩法</h3>
+        <h3>使用方法</h3>
         <ol>
-          <li>用「嚴格認字」念一句「南無阿彌陀佛」，念啱嘅字會按次序逐個由上面自由落體跌落嚟；講其他說話唔會加字。</li>
-          <li>啲字跌落蓮花座開始自然堆疊，互相重疊，慢慢堆成袈裟、雙手、佛頭，最後係光圈。</li>
-          <li>念滿 108 句（648 個字），佛像圓滿，蓮花打開，仲可以下載完成圖。</li>
-          <li>中途離開都唔怕，進度會記喺呢部裝置，返嚟繼續堆。</li>
+          <li>使用「嚴格認字」念一句「南無阿彌陀佛」，正確念出的字會按次序逐一從上方自由落下；說其他內容不會加字。</li>
+          <li>文字會落在蓮花座上並自然堆疊、互相重疊，逐步形成袈裟、雙手、佛頭，最後形成光圈。</li>
+          <li>念滿 108 句（648 個字）後，佛像圓滿，蓮花打開，並可下載完成圖。</li>
+          <li>中途離開也沒有關係，進度會儲存在本裝置，回來後可以繼續堆疊。</li>
         </ol>
         <div class="danger-zone">
           <button class="ghost-btn" id="downloadBtn2" type="button">下載目前佛像圖</button>
           <button class="ghost-btn" id="resetBtn" type="button">重置目前進度</button>
         </div>
         <div class="confirm-box" id="confirmBox">
-          確定要清除目前呢尊佛像嘅進度，由頭再堆過？（已圓滿完成嘅尊數會保留。）
+          確定要清除目前這尊佛像的進度，重新開始堆疊嗎？（已圓滿完成的尊數會保留。）
           <div class="row">
             <button class="confirm-yes" id="resetYes" type="button">確定重置</button>
             <button class="confirm-no" id="resetNo" type="button">取消</button>
@@ -393,7 +393,7 @@
     </section>
   </div>
 
-  <footer>一字一佛 · 試玩版 · 版本：自然堆疊版 · 2026-12-31 更新<br />南無阿彌陀佛</footer>
+  <footer>一字一佛 · 試玩版 · 版本：自然堆疊版 · 書面語版 · 2026-12-31 更新<br />南無阿彌陀佛</footer>
 </div>
 
 <script>
@@ -947,7 +947,7 @@
   function updateLangInUse(){
     var el=$("langInUse"); if (!el) return;
     el.textContent="目前認字語言："+langName(recogLang())+"（"+recogLang()+"）"+
-      (langIndex<langChain.length-1 ? "，唔支援時會自動試 "+langChain.slice(langIndex+1).join("，再試 ")+"。" : "。");
+      (langIndex<langChain.length-1 ? "；如不支援，會自動改用 "+langChain.slice(langIndex+1).join("，再改用 ")+"。" : "。");
   }
   function setStrictState(text){ var el=$("strictState"); if (el) el.textContent="嚴格認字狀態："+text; }
   function isEmbedded(){
@@ -964,7 +964,7 @@
   function showEmbedNotice(){
     var n=$("embedNotice"); if (!n) return;
     if (embeddingBlocksMic()){
-      $("embedNoticeText").innerHTML="<b>呢一頁而家畀外層頁面嵌入住，而且外層頁面冇放行咪高峰（Permissions-Policy 擋住咗）。</b>呢個唔係你嘅瀏覽器權限問題——就算喺瀏覽器開咗咪高峰權限，外層頁面唔放行都用唔到。請複製呢一頁嘅連結，貼去 Chrome 直接開啟，跳出嵌入再玩。";
+      $("embedNoticeText").innerHTML="<b>本頁目前被外層頁面嵌入，而且外層頁面未有放行麥克風（已被 Permissions-Policy 阻擋）。</b>這並非瀏覽器權限問題；即使已在瀏覽器開啟麥克風權限，外層頁面未放行仍無法使用。請複製本頁連結，貼到 Chrome 直接開啟，離開嵌入環境後再使用。";
     }
     n.className="inapp-notice show";
   }
@@ -973,13 +973,13 @@
   function deniedGuidance(kind){
     if (embeddingBlocksMic()){
       showEmbedNotice();
-      return "<b>咪高峰畀外層嵌入頁面擋住咗，唔係你嘅瀏覽器權限問題。</b>就算喺瀏覽器開咗權限都冇用，要跳出嵌入先用得"+kind+"。請複製連結，貼去 Chrome 直接開啟再試。手動、上載錄音同示範照玩到。";
+      return "<b>麥克風被外層嵌入頁面阻擋，這並非瀏覽器權限問題。</b>即使已在瀏覽器開啟權限也無法使用，必須離開嵌入環境才能使用"+kind+"。請複製連結，貼到 Chrome 直接開啟後再試。手動、上載錄音和示範仍可使用。";
     }
     if (isEmbedded()){
       showEmbedNotice();
-      return "<b>未獲准使用咪高峰。</b>你已經喺瀏覽器開咗權限都唔得，其中一個可能係外層嵌入頁面擋住咗，單靠瀏覽器權限解決唔到。請複製連結，貼去 Chrome 直接開啟，跳出嵌入再試；同時亦可以檢查瀏覽器網址列旁邊嘅網站權限係咪容許咪高峰。";
+      return "<b>未獲准使用麥克風。</b>即使已在瀏覽器開啟權限仍無法使用，其中一個原因可能是外層嵌入頁面阻擋，單靠瀏覽器權限無法解決。請複製連結，貼到 Chrome 直接開啟，離開嵌入環境後再試；同時請檢查瀏覽器網址列旁的網站權限是否允許使用麥克風。";
     }
-    return "<b>未獲准使用咪高峰。</b>請喺瀏覽器網址列旁邊嘅權限設定、或者手機設定入面，容許呢個網站使用咪高峰，然後再撳一次。如果已經開咗權限都唔得，請確認係用 Chrome 直接開啟呢一頁，唔好喺其他 App 入面開。";
+    return "<b>未獲准使用麥克風。</b>請在瀏覽器網址列旁的權限設定，或在手機設定中，允許本網站使用麥克風，然後再按一次。如果已開啟權限仍無法使用，請確認是以 Chrome 直接開啟本頁，而非在其他應用程式內開啟。";
   }
   function errCodeHtml(code){ return '<span class="err-code">錯誤代碼：'+code+'</span>'; }
   function strictError(code, guidance){
@@ -993,8 +993,8 @@
   }
   function strictUnavailable(){
     strictError("SpeechRecognition not supported",
-      "<b>呢個瀏覽器／App 唔支援嚴格認字（冇 SpeechRecognition）。</b>請複製連結，用 Chrome 開啟呢一頁再用嚴格認字；或者而家用「聲量練習」、「上載錄音」或者「手動 · 示範」，一樣可以完整堆好成尊佛像。");
-    $("strictHint").textContent="嚴格認字暫時用唔到，請揀其他玩法，或者用 Chrome 再試。";
+      "<b>本瀏覽器或應用程式不支援嚴格認字（沒有 SpeechRecognition）。</b>請複製連結，以 Chrome 開啟本頁後再使用嚴格認字；或先使用「聲量練習」、「上載錄音」或「手動 · 示範」，同樣可以完整堆疊整尊佛像。");
+    $("strictHint").textContent="嚴格認字暫時無法使用，請選擇其他方式，或以 Chrome 再試。";
   }
   function stopStrict(note){
     strictOn=false; strictUserStopped=true;
@@ -1013,7 +1013,7 @@
     if (restartTimes.length>=6){
       strictOn=false; strictUserStopped=true; setStrictUI(false);
       strictError("restart-limit",
-        "<b>語音辨識多次中斷，已經自動停止。</b>請檢查網絡同咪高峰權限，再撳「開啟嚴格認字」重試；或者用其他玩法繼續。");
+        "<b>語音辨識多次中斷，已經自動停止。</b>請檢查網絡和麥克風權限，再按「開啟嚴格認字」重試；或使用其他方式繼續。");
       return;
     }
     restartTimes.push(now);
@@ -1076,25 +1076,25 @@
       var err=(event && event.error)||"unknown";
       if (err==="not-allowed"||err==="service-not-allowed"){
         strictOn=false; strictUserStopped=true; setStrictUI(false);
-        strictError(err,deniedGuidance("嚴格認字")+"其他玩法（聲量練習、上載錄音、手動 · 示範）仍然可以用。");
+        strictError(err,deniedGuidance("嚴格認字")+"其他方式（聲量練習、上載錄音、手動 · 示範）仍然可以使用。");
       }else if (err==="language-not-supported"){
         if (langIndex<langChain.length-1){
           langIndex++;
           updateLangInUse();
-          setStrictState("語言唔支援，改用"+langName(recogLang())+"（"+recogLang()+"）再試…");
+          setStrictState("語言不支援，改用"+langName(recogLang())+"（"+recogLang()+"）再試…");
           $("strictStatus").className="status";
-          $("strictStatus").innerHTML="呢部裝置唔支援之前嘅認字語言，已經自動改用<b>"+langName(recogLang())+"（"+recogLang()+"）</b>再試，繼續念「南無阿彌陀佛」就可以。"+errCodeHtml(err);
+          $("strictStatus").innerHTML="本裝置不支援先前的認字語言，已經自動改用<b>"+langName(recogLang())+"（"+recogLang()+"）</b>再試，繼續念「南無阿彌陀佛」即可。"+errCodeHtml(err);
           try{ recog.abort(); }catch(e){}
           scheduleRestart(session);
         }else{
           strictOn=false; strictUserStopped=true; setStrictUI(false);
-          strictError(err,"<b>呢部裝置唔支援所揀嘅認字語言（試過 "+langChain.join("、")+" 都唔得）。</b>請轉另一種語言再試，或者用 Chrome 開啟呢一頁，或者用其他玩法繼續堆佛像。");
+          strictError(err,"<b>本裝置不支援所選的認字語言（已試用 "+langChain.join("、")+" 均無法使用）。</b>請改用另一種語言再試，或以 Chrome 開啟本頁，或使用其他方式繼續堆疊佛像。");
         }
       }else if (err==="audio-capture"){
         strictOn=false; strictUserStopped=true; setStrictUI(false);
-        strictError(err,"<b>搵唔到咪高峰裝置，或者咪高峰畀其他程式用緊。</b>請關閉其他用緊咪高峰嘅程式再試；你亦可以用「上載錄音」或者「手動 · 示範」繼續堆佛像。");
+        strictError(err,"<b>找不到麥克風裝置，或麥克風正被其他程式使用。</b>請關閉其他正在使用麥克風的程式後再試；也可以使用「上載錄音」或「手動 · 示範」繼續堆疊佛像。");
       }else if (err==="network"){
-        strictError(err,"<b>語音辨識服務暫時連唔到。</b>請檢查網絡，系統會自動再試；如果一直唔得，可以轉用其他玩法。");
+        strictError(err,"<b>語音辨識服務暫時無法連接。</b>請檢查網絡，系統會自動再試；如果持續無法使用，可以改用其他方式。");
         /* onend restarts, guarded against loops */
       }else if (err==="no-speech"){
         setStrictState("未聽到聲音，重新聆聽中…");
@@ -1107,10 +1107,10 @@
         if (strictOn && !strictUserStopped){
           setStrictState("已中斷，正在重新啟動…");
           $("strictStatus").className="status";
-          $("strictStatus").innerHTML="語音辨識中斷咗，系統會自動重新啟動，請稍等再念。"+errCodeHtml(err);
+          $("strictStatus").innerHTML="語音辨識已經中斷，系統會自動重新啟動，請稍等後再念。"+errCodeHtml(err);
         }
       }else{
-        strictError(err,"<b>語音辨識出錯。</b>請再撳一次「開啟嚴格認字」重試；如果一直唔得，可以用其他玩法繼續。");
+        strictError(err,"<b>語音辨識發生錯誤。</b>請再按一次「開啟嚴格認字」重試；如果持續無法使用，可以使用其他方式繼續。");
       }
     };
     recog.onend=function(){
@@ -1123,12 +1123,12 @@
     try{ recog.start(); }
     catch(e){
       strictOn=false; strictUserStopped=true; setStrictUI(false);
-      strictError((e&&e.name)||"start-failed","<b>嚴格認字暫時開唔到。</b>請稍後再撳一次重試，或者用 Chrome 開啟呢一頁，或者用其他玩法繼續堆佛像。");
+      strictError((e&&e.name)||"start-failed","<b>嚴格認字暫時無法開啟。</b>請稍後再按一次重試，或以 Chrome 開啟本頁，或使用其他方式繼續堆疊佛像。");
     }
   }
   $("strictBtn").addEventListener("click",function(){
     if (strictOn){
-      stopStrict("嚴格認字已經停止。想繼續念，撳上面個掣再開啟就可以；進度已經記低。");
+      stopStrict("嚴格認字已經停止。如需繼續，請按上方按鈕再次開啟；進度已經儲存。");
       return;
     }
     if (!SpeechRecog){ strictUnavailable(); return; }
@@ -1138,7 +1138,7 @@
     resetLangChain();
     setStrictUI(true);
     $("strictStatus").className="status";
-    $("strictStatus").innerHTML="<b>正在啟動語音辨識…</b>如果瀏覽器問准唔准用咪高峰，請揀「容許」。啟動後開始念「南無阿彌陀佛」，念啱邊個字，邊個字就會跌落嚟；講其他說話唔會加字。";
+    $("strictStatus").innerHTML="<b>正在啟動語音辨識…</b>如果瀏覽器詢問是否允許使用麥克風，請選擇「允許」。啟動後開始念「南無阿彌陀佛」，正確念出哪一個字，該字便會落下；說其他內容不會加字。";
     $("heardText").textContent="（等待啟動…）";
     var exp=expectedChar();
     $("strictHint").textContent=exp?("下一個字：「"+exp+"」，請念：南無阿彌陀佛"):"已經圓滿";
@@ -1152,11 +1152,11 @@
       if (recog){ try{recog.abort();}catch(e){} }
       restartTimes=[];
       $("strictStatus").className="status";
-      $("strictStatus").innerHTML="<b>已經轉換認字語言做"+langName(recogLang())+"（"+recogLang()+"），正在重新啟動…</b>請念「南無阿彌陀佛」。";
+      $("strictStatus").innerHTML="<b>已經將認字語言改為"+langName(recogLang())+"（"+recogLang()+"），正在重新啟動…</b>請念「南無阿彌陀佛」。";
       startRecognition();
     }else{
       $("strictStatus").className="status";
-      $("strictStatus").innerHTML="認字語言已經轉做<b>"+langName(recogLang())+"（"+recogLang()+"）</b>，撳「開啟嚴格認字」就會用呢種語言。";
+      $("strictStatus").innerHTML="認字語言已經改為<b>"+langName(recogLang())+"（"+recogLang()+"）</b>，按下「開啟嚴格認字」便會使用這種語言。";
     }
   });
   if (!SpeechRecog) strictUnavailable();
@@ -1174,10 +1174,10 @@
       $("sensRow").style.display = (mode==="mic"||mode==="upload") ? "" : "none";
       if (mode!=="mic" && micOn){
         stopMic();
-        $("micStatus").textContent="已經轉去其他玩法，聲量練習自動停止。想再用，返嚟呢度撳「開啟咪高峰（聲量練習）」就可以。";
+        $("micStatus").textContent="已經轉換至其他方式，聲量練習已自動停止。如需再次使用，請回到本頁按「開啟麥克風（聲量練習）」。";
       }
       if (mode!=="strict" && strictOn){
-        stopStrict("已經轉去其他玩法，嚴格認字自動停止。想再念佛認字，返嚟呢度撳「開啟嚴格認字」就可以。");
+        stopStrict("已經轉換至其他方式，嚴格認字已自動停止。如需再次念佛認字，請回到本頁按「開啟嚴格認字」。");
       }
     });
   });
@@ -1222,7 +1222,7 @@
       if (envelope>thr && now-lastTrigger>=COOLDOWN && (armed||risingAgain)){
         lastTrigger=now; armed=false; minSinceTrigger=envelope;
         addChar();
-        if (detectKind==="mic") $("micState").textContent="有聲音，出一個字 ✓";
+        if (detectKind==="mic") $("micState").textContent="偵測到聲音，增加一個字 ✓";
       }
       if (detectKind==="mic"){
         $("micMeter").style.width=Math.min(100,envelope*420)+"%";
@@ -1239,7 +1239,7 @@
   var micOn=false;
   function setMicUI(on){
     micOn=on;
-    $("micBtn").textContent=on?"停止聲量練習":"開啟咪高峰（聲量練習）";
+    $("micBtn").textContent=on?"停止聲量練習":"開啟麥克風（聲量練習）";
     $("micBtn").className="big-btn "+(on?"sage":"blue");
     $("micMeterWrap").hidden=!on;
     if (on) $("micState").textContent="聆聽中";
@@ -1253,17 +1253,17 @@
   $("micBtn").addEventListener("click",function(){
     if (micOn){
       stopMic();
-      $("micStatus").textContent="聲量練習已經停止。想繼續，撳上面個掣再開啟就可以；進度已經記低。";
+      $("micStatus").textContent="聲量練習已經停止。如需繼續，請按上方按鈕再次開啟；進度已經儲存。";
       return;
     }
     if (strictOn) stopStrict();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !ensureCtx()){
       $("micStatus").className="status err";
-      $("micStatus").innerHTML="<b>呢部裝置／瀏覽器暫時用唔到咪高峰。</b>請用 Chrome 開啟呢一頁再試；唔緊要，你仍然可以用「上載錄音」或者「手動 · 示範」完整堆好成尊佛像。"+errCodeHtml(!window.isSecureContext?"not-secure-context":"getUserMedia not supported");
+      $("micStatus").innerHTML="<b>本裝置或瀏覽器暫時無法使用麥克風。</b>請以 Chrome 開啟本頁後再試；您仍可使用「上載錄音」或「手動 · 示範」，完整堆疊整尊佛像。"+errCodeHtml(!window.isSecureContext?"not-secure-context":"getUserMedia not supported");
       return;
     }
     $("micStatus").className="status";
-    $("micStatus").textContent="正在開啟咪高峰，請容許使用…";
+    $("micStatus").textContent="正在開啟麥克風，請允許使用…";
     navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
     .then(function(stream){
       var audioEl=$("audioEl"); if (!audioEl.paused) audioEl.pause();
@@ -1271,7 +1271,7 @@
       micSource=audioCtx.createMediaStreamSource(stream);
       micSource.connect(analyser);
       setMicUI(true);
-      $("micStatus").innerHTML="<b>聲量練習聆聽中（任何聲音都會出字，唔係認字）。</b>每發出一個聲，就會有一個字跌落嚟。想停，撳「停止聲量練習」。";
+      $("micStatus").innerHTML="<b>聲量練習聆聽中（任何聲音都會出現文字，並非認字）。</b>每發出一個聲音，便有一個字落下。如需停止，請按「停止聲量練習」。";
       startDetect("mic");
     })
     .catch(function(err){
@@ -1279,13 +1279,13 @@
       $("micStatus").className="status err";
       var code=(err&&err.name)||"unknown";
       if (err && (err.name==="NotAllowedError"||err.name==="SecurityError")){
-        $("micStatus").innerHTML=deniedGuidance("聲量練習")+"就算唔開咪，你都可以用「上載錄音」或者「手動 · 示範」完整堆好成尊佛像。"+errCodeHtml(code);
+        $("micStatus").innerHTML=deniedGuidance("聲量練習")+"即使不開啟麥克風，您也可以使用「上載錄音」或「手動 · 示範」，完整堆疊整尊佛像。"+errCodeHtml(code);
       }else if (err && err.name==="NotFoundError"){
-        $("micStatus").innerHTML="<b>搵唔到咪高峰裝置。</b>你可以用「上載錄音」或者「手動 · 示範」繼續堆佛像。"+errCodeHtml(code);
+        $("micStatus").innerHTML="<b>找不到麥克風裝置。</b>您可以使用「上載錄音」或「手動 · 示範」繼續堆疊佛像。"+errCodeHtml(code);
       }else if (err && err.name==="NotReadableError"){
-        $("micStatus").innerHTML="<b>咪高峰畀其他程式用緊。</b>請關閉其他用緊咪高峰嘅程式，再撳一次上面個掣。"+errCodeHtml(code);
+        $("micStatus").innerHTML="<b>麥克風正被其他程式使用。</b>請關閉其他正在使用麥克風的程式，再按一次上方按鈕。"+errCodeHtml(code);
       }else{
-        $("micStatus").innerHTML="<b>咪高峰暫時開唔到。</b>請稍後再試，或者用「上載錄音」／「手動 · 示範」繼續，一樣可以完成成尊佛像。"+errCodeHtml(code);
+        $("micStatus").innerHTML="<b>麥克風暫時無法開啟。</b>請稍後再試，或使用「上載錄音」／「手動 · 示範」繼續，同樣可以完成整尊佛像。"+errCodeHtml(code);
       }
     });
   });
@@ -1297,27 +1297,27 @@
     if (!file) return;
     if (file.type && file.type.indexOf("audio")!==0 && !/\.(mp3|m4a|wav|ogg|aac|flac|webm)$/i.test(file.name)){
       $("uploadStatus").className="status err";
-      $("uploadStatus").innerHTML="<b>呢個檔案好似唔係錄音檔案。</b>請揀一段念佛錄音（MP3、M4A、WAV 等）。";
+      $("uploadStatus").innerHTML="<b>此檔案似乎並非錄音檔案。</b>請選擇一段念佛錄音（MP3、M4A、WAV 等）。";
       return;
     }
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl=URL.createObjectURL(file);
     audioEl.src=objectUrl;
     audioEl.hidden=false;
-    $("fileName").textContent="已揀錄音："+file.name+"（只會喺呢部裝置播放，唔會上傳）";
+    $("fileName").textContent="已選擇錄音："+file.name+"（只會在本裝置播放，不會上傳）";
     $("uploadStatus").className="status";
-    $("uploadStatus").innerHTML="撳下面播放掣，錄音入面每有一個聲音，佛像就會多一個字跌落嚟（聲量模式，唔係認字）。";
+    $("uploadStatus").innerHTML="請按下方播放按鈕。錄音中每出現一個聲音，便有一個字落到佛像上（聲量模式，並非認字）。";
   });
   audioEl.addEventListener("error",function(){
     if (!audioEl.src) return;
     $("uploadStatus").className="status err";
     var mc=(audioEl.error&&audioEl.error.code)?("media-error-"+audioEl.error.code):"media-error";
-    $("uploadStatus").innerHTML="<b>呢段錄音播唔到，可能格式唔支援。</b>請試下另一段錄音（MP3 或 M4A 通常冇問題），或者用咪高峰／手動模式。"+errCodeHtml(mc);
+    $("uploadStatus").innerHTML="<b>此錄音無法播放，可能是格式不支援。</b>請嘗試另一段錄音（MP3 或 M4A 通常可以播放），或使用麥克風／手動模式。"+errCodeHtml(mc);
   });
   audioEl.addEventListener("play",function(){
     if (!ensureCtx()){
       $("uploadStatus").className="status err";
-      $("uploadStatus").textContent="呢部裝置暫時分析唔到錄音聲量，你可以用咪高峰或者手動模式堆字。";
+      $("uploadStatus").textContent="本裝置暫時無法分析錄音聲量，您可以使用麥克風或手動模式堆字。";
       return;
     }
     if (micOn) stopMic();
@@ -1328,15 +1328,15 @@
       analyser.connect(audioCtx.destination);
     }
     $("uploadStatus").className="status";
-    $("uploadStatus").innerHTML="<b>播放中，同步堆字（聲量模式，任何聲音都會出字）。</b>如果漏計或者計多咗，可以調校下面嘅「聲音靈敏度」。";
+    $("uploadStatus").innerHTML="<b>播放中，正在同步堆字（聲量模式，任何聲音都會出現文字）。</b>如果漏計或多計，可以調校下方的「聲音靈敏度」。";
     startDetect("file");
   });
   function audioStopped(msg){
     if (detectKind==="file") stopDetect();
     if (msg){ $("uploadStatus").className="status"; $("uploadStatus").innerHTML=msg; }
   }
-  audioEl.addEventListener("pause",function(){ audioStopped("錄音已暫停，進度已經記低。再撳播放就可以繼續堆。"); });
-  audioEl.addEventListener("ended",function(){ audioStopped("錄音播完啦。可以再播一次繼續堆，或者轉用其他方式。"); });
+  audioEl.addEventListener("pause",function(){ audioStopped("錄音已暫停，進度已經儲存。再按播放便可繼續堆疊。"); });
+  audioEl.addEventListener("ended",function(){ audioStopped("錄音播放完畢。可以再次播放以繼續堆疊，或改用其他方式。"); });
 
   /* ---------- manual + demo ---------- */
   $("tapBtn").addEventListener("click",function(){ addChar(); });
@@ -1458,7 +1458,7 @@
     if (app){
       var n=$("inappNotice");
       n.className="inapp-notice show";
-      n.innerHTML="<b>你而家喺"+app+"入面開啟呢一頁。</b>"+app+"內置瀏覽器好多時唔畀用咪高峰同語音辨識，就算開咗權限都可能玩唔到。請複製連結，改用 <b>Chrome</b> 開啟，咪高峰同嚴格認字先至最穩定。手動、上載錄音同示範喺呢度照玩到。";
+      n.innerHTML="<b>您目前在"+app+"內開啟本頁。</b>"+app+"內置瀏覽器經常不允許使用麥克風和語音辨識，即使已開啟權限也可能無法使用。請複製連結，改用 <b>Chrome</b> 開啟，麥克風和嚴格認字會較為穩定。手動、上載錄音和示範在本頁仍可使用。";
     }
   })();
 
